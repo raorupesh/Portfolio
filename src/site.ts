@@ -32,6 +32,7 @@ export const site = {
   projectUrls: {
     causeway: 'https://github.com/raorupesh/Causeway',
     dropline: '/dropline/',
+    tollgate: '/tollgate/',
     codeScope: 'https://github.com/raorupesh/CodeScope',
     remorph: 'https://github.com/raorupesh/Remorph',
     mean: 'https://github.com/raorupesh/Mean_Blogging_Platform',

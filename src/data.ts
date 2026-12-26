@@ -33,6 +33,15 @@ export type Testimonial = {
 
 export const projects: Project[] = [
   {
+    name: 'Tollgate - OpenTelemetry Trace Gateway',
+    category: 'Observability',
+    description:
+      'A Go gateway that catches late errors, redacts sensitive fields and controls traffic during backend outages. Explore the pipeline, benchmarks and 90-second demo.',
+    impact: 'Kept all 716 error traces and 70 of 716 healthy traces in a controlled test',
+    tags: ['Go', 'OpenTelemetry', 'gRPC', 'Prometheus', 'Docker'],
+    href: site.projectUrls.tollgate,
+  },
+  {
     name: 'Dropline - Flash Sale Checkout',
     category: 'Distributed Systems',
     description:

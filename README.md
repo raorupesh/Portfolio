@@ -64,3 +64,7 @@ The code is released under the [MIT License](LICENSE). This covers the code only
 ## Dropline showcase
 
 Vite copies [the showcase](public/dropline/) to `dist/dropline/`. The Projects card links to `/dropline/`. The demo uses local assets and does not connect to a checkout service. The original Dropline materials in this directory are separately covered by the [Dropline copyright notice](public/dropline/LICENSE.txt) and are excluded from the portfolio’s MIT license.
+
+## Tollgate showcase
+
+The Projects card opens [Tollgate](https://rupeshwar.com/tollgate/). Vite copies the interactive case study, demo and benchmark charts from `public/tollgate/` into the published site. The local assets come from [Tollgate](https://github.com/raorupesh/tollgate/tree/main/portfolio).

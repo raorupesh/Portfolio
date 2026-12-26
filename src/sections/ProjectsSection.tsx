@@ -3,6 +3,7 @@ import { projects } from '../data'
 import { useReveal } from '../hooks/useReveal'
 
 const categoryColors: Record<string, string> = {
+  Observability: 'var(--accent-blue)',
   'Observability + ML': 'var(--accent-warm)',
   'Distributed Systems': 'var(--accent-warm)',
   'Systems + Search': 'var(--accent-strong)',
@@ -54,7 +55,7 @@ export function ProjectsSection() {
                 ))}
               </div>
               <a className="button secondary" href={project.href} target={project.href.startsWith('/') ? undefined : '_blank'} rel="noreferrer">
-                {project.href === site.projectUrls.dropline ? 'View demo and case study' : site.sections.projects.openProject} ↗
+                {project.href.startsWith('/') ? 'View demo and case study' : site.sections.projects.openProject} ↗
               </a>
             </div>
           </article>
