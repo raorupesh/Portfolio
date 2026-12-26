@@ -33,6 +33,15 @@ export type Testimonial = {
 
 export const projects: Project[] = [
   {
+    name: 'Dropline - Flash Sale Checkout',
+    category: 'Distributed Systems',
+    description:
+      'A waiting room, timed inventory holds and checkout that recovers from lost replies. Includes a 90-second demo and a four-page engineering case study.',
+    impact: '50 checkout retries produced zero duplicate simulated charges',
+    tags: ['C#', '.NET 10', 'PostgreSQL', 'Redis', 'OpenTelemetry'],
+    href: site.projectUrls.dropline,
+  },
+  {
     name: 'CodeScope - Code Search Server',
     category: 'Systems + Search',
     description:

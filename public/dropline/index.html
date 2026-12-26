@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="See a checkout recover after a lost confirmation. A .NET flash-sale project with a Redis queue, PostgreSQL holds and owner-controlled agent spending.">
+<link rel="canonical" href="https://rupeshwar.com/dropline/"><link rel=icon href=/favicon-32x32.png><title>Dropline — Engineering a flash sale</title>
+<link rel="stylesheet" href="showcase.css"></head>
+<body id="top"><header><a class="logo" href="#top"><i aria-hidden="true">///</i> dropline</a><nav><a href="/#projects">← Portfolio</a><a href="https://github.com/raorupesh/Dropline">GitHub ↗</a><a href="#demo">Demo</a><a href="#flow">Shopper flow</a><a href="#design">Architecture</a></nav></header>
+<main>
+<section class="intro"><div><small>Engineering case study / .NET 10</small>
+<h1>Ten pairs.<br>One thousand requests<em>.</em></h1>
+<p>I built a flash-sale checkout to test what happens when shoppers race for the last pair and a successful order loses its confirmation.</p>
+<div class="actions"><a class="cta" href="#demo">▶ &nbsp; Watch the 90s demo</a><a href="Dropline-Case-Study.pdf">4-page case study ↗</a></div>
+</div><div class="disc"><img src="runner.png" alt="Ridge Runner in cream, orange and forest green"></div></section>
+<div class="stats"><div><b>20/20</b>SQL race rounds passed with 1,000 requests for 10 units each</div><div><b>0</b>Additional simulated captures after 50 checkout retries</div><div><b>59</b>Integration tests passed, including 16 agent security cases</div></div>
+<section id="demo"><small>01 / Recorded walkthrough</small><h2>Did my order go through?</h2>
+<p>Watch the test browser discard an accepted checkout response and retry with the original request key.</p>
+<video controls preload="metadata" playsinline poster="poster.png" aria-label="Dropline demonstration with on-screen explanations" src="Dropline.mp4"></video>
+<div class="row"><small>01:30 · Silent with on-screen text · Local demo</small><a href="transcript.txt">Read the transcript</a><a href="Dropline.mp4" download>Download MP4 ↓</a></div></section>
+<section id="flow" class="split"><div><small>02 / Explore the recorded states</small><h2>One pair, one order.</h2>
+<p>Select a step to see the shopper’s screen during the test.</p>
+<div class="buttons" role="group" aria-label="Checkout steps"><button aria-pressed="true">1. Join</button><button aria-pressed="false">2. Hold</button><button aria-pressed="false">3. Retry</button><button aria-pressed="false">4. Fulfill</button></div>
+<p id="step" aria-live="polite">The shopper joins the waiting room. Redis tracks admission while the database retains control of inventory.</p></div>
+<img id="screen" src="join.png" alt="Ridge Runner with ten pairs available and a Join queue button"></section>
+<section id="design"><small>03 / Architecture</small><h2>Where the decisions happen.</h2>
+<div class="grid"><article><small>01 / Admission</small><h3>Redis + ASP.NET Core</h3><p>Queue admission lets a shopper try to reserve a pair. If Redis goes offline, new reservations pause while existing holds can still check out.</p></article>
+<article><small>02 / Inventory</small><h3>PostgreSQL</h3><p>A transaction protects inventory when shoppers compete. A timed hold releases stock on expiry. The checkout key lets the server recognize a repeated request.</p></article>
+<article><small>03 / Fulfillment</small><h3>Worker + OpenTelemetry</h3><p>A worker reads pending work from PostgreSQL after a restart. Traces connect the original checkout to settlement and fulfillment.</p></article></div>
+<div class="note"><h3>Can an agent spend on my behalf?</h3><p>Only within the owner’s signed permission. The server checks the budget, approval threshold and revocation status. A local Ollama model helps with search and matched 28 of 35 synthetic prompts in the latest CPU evaluation. It cannot authorize a purchase.</p></div></section></main>
+<footer><span>Local demo · Simulated payments · <a href="https://github.com/raorupesh/Dropline/blob/main/LICENSE">All rights reserved</a></span><a href="#top">Back to top ↑</a></footer>
+<script src="showcase.js" defer></script></body></html>

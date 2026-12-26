@@ -1,0 +1,12 @@
+Copyright (c) 2026 raorupesh. All rights reserved.
+
+Dropline is public for viewing and review on GitHub.
+
+You need prior written permission from the copyright holder to use, run,
+copy, modify, distribute, sublicense, sell or create derivative works of
+Dropline's original code, documentation or assets. This applies to both
+commercial and noncommercial use.
+
+This notice does not restrict rights granted by applicable law or GitHub's
+Terms of Service, including the ability to view and fork public repositories
+on GitHub. Third-party materials remain subject to their own licenses.

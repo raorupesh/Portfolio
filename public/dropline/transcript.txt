@@ -1,0 +1,32 @@
+0s   FLASH SALE   /   LOCAL DEMO
+Ten pairs. One retry. — What if checkout succeeds but the confirmation never arrives?
+
+7s   01   /   STOREFRONT
+Pick a release — Ridge Runner is live. A synthetic shopper signs in to compete for one of ten pairs.
+
+15s   02   /   ADMISSION
+Join the queue — Redis tracks the waiting room. Joining gives this shopper a place in line.
+
+23s   03   /   RESERVATION
+Take a turn — Admission opens a short window to reserve a single pair.
+
+30s   04   /   CHECKOUT
+Hold for two minutes — PostgreSQL records the hold. The shopper can cancel or simulate checkout for $120.
+
+37s   05   /   FAILURE TEST
+Lose the reply — The API accepted the order. The browser test drops that response, then retries with the same request key.
+
+44s   06   /   RECOVERY
+One order — The API returns the accepted order. The worker completes fulfillment. No money changes hands.
+
+51s   07   /   SYSTEM DESIGN
+The order survives — PostgreSQL keeps the order and pending work together. A worker picks up unfinished work after a restart. The four stages shown are Redis admission, API validation, a PostgreSQL transaction and worker fulfillment.
+
+62s   08   /   DELEGATION
+The owner sets limits — A local model suggests a search term. The API checks the signed permission and spending limit before a delegated purchase.
+
+72s   09   /   LOCAL RESULTS
+Replay the request — A separate replay test sent 50 retries against 10 orders. The totals stayed at 10 orders, 10 simulated captures and 10 fulfillments.
+
+82s   10   /   VERIFICATION
+Test the limits — All 20 SQL race rounds passed with 1,000 requests for 10 units each. The integration suite passed all 59 tests, including 16 security cases.

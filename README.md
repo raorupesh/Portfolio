@@ -60,3 +60,7 @@ See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
 ## License
 
 The code is released under the [MIT License](LICENSE). This covers the code only, not the resume, personal content or images.
+
+## Dropline showcase
+
+Vite copies [the showcase](public/dropline/) to `dist/dropline/`. The Projects card links to `/dropline/`. The demo uses local assets and does not connect to a checkout service. The original Dropline materials in this directory are separately covered by the [Dropline copyright notice](public/dropline/LICENSE.txt) and are excluded from the portfolio’s MIT license.

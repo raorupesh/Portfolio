@@ -63,6 +63,13 @@ it('renders project cards', async () => {
   })
 })
 
+it('links the Dropline card to its local showcase', async () => {
+  render(<App />)
+  const link = await screen.findByRole('link', { name: /view demo and case study/i })
+  expect(link).toHaveAttribute('href', '/dropline/')
+  expect(link).not.toHaveAttribute('target')
+})
+
 it('renders skill category cards', () => {
   render(<App />)
   const pills = document.querySelectorAll('.bento-pill')

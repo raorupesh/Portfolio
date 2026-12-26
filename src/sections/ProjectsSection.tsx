@@ -4,6 +4,7 @@ import { useReveal } from '../hooks/useReveal'
 
 const categoryColors: Record<string, string> = {
   'Observability + ML': 'var(--accent-warm)',
+  'Distributed Systems': 'var(--accent-warm)',
   'Systems + Search': 'var(--accent-strong)',
   'AI Tooling + Backend': 'var(--accent-blue)',
   'Full-Stack App': 'var(--accent)',
@@ -52,8 +53,8 @@ export function ProjectsSection() {
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
-              <a className="button secondary" href={project.href} target="_blank" rel="noreferrer">
-                {site.sections.projects.openProject} ↗
+              <a className="button secondary" href={project.href} target={project.href.startsWith('/') ? undefined : '_blank'} rel="noreferrer">
+                {project.href === site.projectUrls.dropline ? 'View demo and case study' : site.sections.projects.openProject} ↗
               </a>
             </div>
           </article>

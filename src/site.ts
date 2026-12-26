@@ -31,6 +31,7 @@ export const site = {
   certifications: [] as string[],
   projectUrls: {
     causeway: 'https://github.com/raorupesh/Causeway',
+    dropline: '/dropline/',
     codeScope: 'https://github.com/raorupesh/CodeScope',
     remorph: 'https://github.com/raorupesh/Remorph',
     mean: 'https://github.com/raorupesh/Mean_Blogging_Platform',
