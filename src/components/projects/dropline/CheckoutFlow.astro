@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import done from '../../../assets/projects/dropline/done.png';
+import hold from '../../../assets/projects/dropline/hold.png';
+import join from '../../../assets/projects/dropline/join.png';
+import retry from '../../../assets/projects/dropline/retry.png';
+import CheckoutSteps from './CheckoutSteps';
+import styles from './CheckoutSteps.module.css';
+import { type CheckoutStepId, checkoutSteps } from './checkout-steps';
+
+const images: Record<CheckoutStepId, ImageMetadata> = { join, hold, retry, done };
+---
+
+<CheckoutSteps client:visible>
+  {
+    checkoutSteps.map((step) => (
+      <figure class={styles.screen} data-step={step.id}>
+        <Image
+          src={images[step.id]}
+          alt={step.alt}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 48rem) 17rem, (min-width: 30rem) 20rem, 90vw"
+          class="h-auto w-full rounded-lg border border-line bg-surface"
+        />
+      </figure>
+    ))
+  }
+</CheckoutSteps>

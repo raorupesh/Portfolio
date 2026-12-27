@@ -1,0 +1,20 @@
+/* CodeScope demo: only what Tailwind utilities cannot express. */
+
+.cs-search-input::-webkit-search-cancel-button,
+.cs-search-input::-webkit-search-decoration {
+  appearance: none;
+}
+
+.cs-funnel-bar {
+  transition: width 600ms var(--ease-out);
+}
+
+.cs-line:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-funnel-bar {
+    transition: none;
+  }
+}

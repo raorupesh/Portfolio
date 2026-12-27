@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class="relative grid h-9 w-17 shrink-0 cursor-pointer grid-cols-2 place-items-center rounded-full border border-line bg-raised p-0.5 text-faint transition-colors hover:border-line-strong"
+  aria-label="Switch between light and dark theme"
+  title="Switch theme"
+>
+  <span
+    class="absolute top-0.5 left-0.5 size-7.5 rounded-full bg-accent transition-transform duration-300 ease-out motion-reduce:transition-none dark:translate-x-8"
+    aria-hidden="true"
+  ></span>
+  <Icon name="sun" size={16} class="relative text-accent-ink dark:text-faint" />
+  <Icon name="moon" size={16} class="relative dark:text-accent-ink" />
+</button>
+
+<script>
+  const root = document.documentElement;
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const current = (): 'light' | 'dark' => {
+    const pinned = root.dataset.theme;
+    if (pinned === 'light' || pinned === 'dark') return pinned;
+    return prefersDark.matches ? 'dark' : 'light';
+  };
+
+  // The site follows the system theme. A choice is saved only while it differs from the system's, so
+  // switching back returns to following it.
+  const apply = (theme: 'light' | 'dark') => {
+    if (theme === (prefersDark.matches ? 'dark' : 'light')) {
+      delete root.dataset.theme;
+      localStorage.removeItem('theme');
+      return;
+    }
+    root.dataset.theme = theme;
+    localStorage.setItem('theme', theme);
+  };
+
+  let latest: ViewTransition | undefined;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    button.addEventListener('click', async () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      if (!document.startViewTransition || reducedMotion.matches) {
+        apply(next);
+        return;
+      }
+      const { left, top, width, height } = button.getBoundingClientRect();
+      const x = left + width / 2;
+      const y = top + height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+      root.dataset.themeSwitching = '';
+      const transition = document.startViewTransition(() => apply(next));
+      latest = transition;
+      // A rapid second click or a navigation skips this transition: `ready` rejects and there is
+      // nothing to animate. Only the newest transition clears the flag when it ends.
+      transition.ready.then(
+        () =>
+          root.animate(
+            { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' },
+          ),
+        () => undefined,
+      );
+      await transition.finished;
+      if (latest === transition) delete root.dataset.themeSwitching;
+    });
+  }
+</script>

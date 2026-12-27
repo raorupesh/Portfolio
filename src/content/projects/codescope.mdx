@@ -1,0 +1,53 @@
+---
+title: CodeScope
+subtitle: How fast can you narrow a search?
+summary: Search a snapshot of CodeScope’s own C++ source. Watch the index discard unrelated files before it checks the remaining lines.
+category: Search systems
+accent: green
+order: 3
+social: ../../assets/projects/codescope/social.jpg
+stack: [C++20, CMake, REST API, Docker]
+highlight: { value: 'Trigrams', label: 'narrow the search before literal matching' }
+metrics:
+  - { value: '3', label: 'Characters per trigram' }
+  - { value: '2', label: 'Stages: index, then verify' }
+  - { value: 'C++20', label: 'Native server' }
+links:
+  source: https://github.com/raorupesh/CodeScope
+  license: /projects/codescope/LICENSE.txt
+---
+
+import Demo from '@/components/mdx/Demo.astro';
+import SearchDemo from '@/components/projects/codescope/SearchDemo.tsx';
+
+## Try it
+
+<Demo title="Search the source tree" description="Press / to search, Esc to clear.">
+  <SearchDemo client:visible />
+</Demo>
+
+## How the index works
+
+A trigram is a three-character slice. Searching for “sort” intersects the files containing “sor” and “ort”. Those fragments might be far apart, so each candidate still needs a literal check.
+
+<details>
+<summary>A query, step by step</summary>
+
+1. **Slice.** Unless match case is on, the query is lowercased (ASCII only) and cut into every overlapping three-character slice.
+2. **Intersect.** Look up each trigram’s posting list, shortest first, and keep only the files present in all of them. The file-type filter sets the pool: all files, `.cpp` or `.hpp`.
+3. **Verify.** Scan each surviving file line by line for the literal query. Count every matching line, show the first 80, and link each to its line on GitHub.
+
+</details>
+
+## The tradeoff
+
+For one or two characters there is no trigram to look up. Try a short query to see the full scan.
+
+## Beyond the demo
+
+The native server also handles incremental updates and persistent indexes. This demo builds its smaller index in memory.
+
+## Read the source
+
+- [Read the C++ query engine ↗](https://github.com/raorupesh/CodeScope/blob/main/src/query_engine.cpp)
+- [Design and roadmap ↗](https://github.com/raorupesh/CodeScope/blob/main/ENGINEERING.md)

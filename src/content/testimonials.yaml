@@ -1,0 +1,17 @@
+- id: manager
+  order: 1
+  quote: Great leader with excellent organizational and managerial ability. He leads with confidence and helps others stay motivated on outcomes.
+  name: Senior Reporting Manager
+  role: ZS Associates
+
+- id: lead
+  order: 2
+  quote: Strong leadership and communication skills with solid knowledge across technologies. Honest, hardworking, and a great team player.
+  name: Senior Colleague
+  role: Project Lead
+
+- id: peer
+  order: 3
+  quote: Rupeshwar shows the kind of reliability that hiring teams value immediately. Responsive, attentive, and able to carry responsibility independently.
+  name: Team Member
+  role: Engineering Peer

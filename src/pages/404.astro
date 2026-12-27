@@ -1,0 +1,20 @@
+---
+import Icon from '@/components/Icon.astro';
+import { site } from '@/config/site';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base
+  title={`Page not found | ${site.name}`}
+  description="This page does not exist."
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Page not found' }}
+>
+  <section class="container-page stagger py-32 md:py-48">
+    <p class="label">404</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tighter">Nothing here.</h1>
+    <p class="mt-6 max-w-prose text-lg text-muted">The page may have moved. The case studies all live under /projects now.</p>
+    <a href="/" class="group mt-10 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink">
+      <Icon name="arrow-left" class="transition-transform group-hover:-translate-x-0.5" /> Back home
+    </a>
+  </section>
+</Base>

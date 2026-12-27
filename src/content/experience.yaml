@@ -1,0 +1,23 @@
+- id: seattle-u
+  order: 1
+  roles: [Web Developer]
+  company: Seattle University Events
+  location: Seattle, WA
+  start: Jun 2025
+  end: Jun 2026
+  highlights:
+    - Built **real-time dashboards** that replaced weekly manual reporting.
+    - Brought university sites up to **WCAG 2.1 AA** accessibility.
+    - "**Automated reporting** in Python and JavaScript with Facilities, IT and admin teams."
+
+- id: zs
+  order: 2
+  roles: [Application Engineer, Enterprise Application Developer]
+  company: ZS Associates
+  location: India
+  start: Dec 2021
+  end: Aug 2024
+  highlights:
+    - Built **microservices** for high-volume enterprise transactions and **cut API latency**.
+    - Set up **Azure DevOps pipelines** that made every release faster.
+    - Shipped a **financial tracking tool** used in every region with **zero production issues**.

@@ -1,38 +1,13 @@
-# Dependencies
 node_modules/
-
-# Production build
 dist/
-build/
+.astro/
+.wrangler/
 
-# Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
+.dev.vars*
 
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-# Editor files
+*.log
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
 .DS_Store
-
-# Vite
-.vite/
-vite.config.js
-vite.config.d.ts
-
-# Build artifacts
-tsconfig.tsbuildinfo
-tsconfig.node.tsbuildinfo
-
-# Optional
-.cache/

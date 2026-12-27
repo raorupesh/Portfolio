@@ -1,0 +1,18 @@
+- id: seattle-u
+  order: 1
+  degree: M.S. Computer Science
+  school: Seattle University
+  end: Jun 2026
+  honors:
+    - Spirit of CS Award
+    - Graduate Representative, ACES
+
+- id: mit-adt
+  order: 2
+  degree: B.Tech. Computer Science
+  school: MIT Art, Design and Technology University
+  end: "2022"
+  honors:
+    - Best Outgoing Boy, Computer Science Department
+    - President, ACES Club
+    - Chief Student Coordinator, Human Library

@@ -1,0 +1,94 @@
+---
+/**
+ * The name as a variable-weight wordmark: letters near the cursor grow heavier.
+ * Screen readers get the plain name; the per-letter spans are presentational.
+ */
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const words = name.split(' ');
+---
+
+<h1 class="weight-name text-5xl tracking-tighter">
+  <span class="sr-only">{name}</span>
+  <span aria-hidden="true" class="block">
+    {
+      words.map((word) => (
+        <span class="block whitespace-nowrap">
+          {[...word].map((letter) => (
+            <span class="letter inline-block">{letter}</span>
+          ))}
+        </span>
+      ))
+    }
+  </span>
+</h1>
+
+<style>
+  .weight-name {
+    font-weight: 600;
+  }
+  .letter {
+    transition: font-weight 450ms var(--ease-out);
+  }
+</style>
+
+<script>
+  const MIN = 300;
+  const MAX = 850;
+  const BASE = 600;
+  const RANGE = 220;
+
+  const heading = document.querySelector<HTMLElement>('.weight-name');
+  const interactive =
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (heading && interactive) {
+    const letters = [...heading.querySelectorAll<HTMLElement>('.letter')];
+    const area = heading.closest('section') ?? heading;
+    let frame = 0;
+    let pointer = { x: 0, y: 0 };
+    // Letter centres relative to the heading, measured on entry. Reading layout every frame while
+    // font-weight transitions would force a synchronous reflow per letter.
+    let centres: { x: number; y: number }[] = [];
+
+    const measure = () => {
+      const box = heading.getBoundingClientRect();
+      centres = letters.map((letter) => {
+        const rect = letter.getBoundingClientRect();
+        return { x: rect.left - box.left + rect.width / 2, y: rect.top - box.top + rect.height / 2 };
+      });
+    };
+
+    const update = () => {
+      frame = 0;
+      // One read before any write: the heading may have scrolled since entry.
+      const origin = heading.getBoundingClientRect();
+      letters.forEach((letter, index) => {
+        const centre = centres[index];
+        if (!centre) return;
+        const distance = Math.hypot(pointer.x - origin.left - centre.x, pointer.y - origin.top - centre.y);
+        const t = Math.max(0, 1 - distance / RANGE);
+        letter.style.fontWeight = String(Math.round(MIN + (MAX - MIN) * t * t + (1 - t) * (BASE - MIN) * 0.6));
+      });
+    };
+
+    area.addEventListener('pointerenter', measure);
+    window.addEventListener('resize', () => {
+      centres = [];
+    });
+    area.addEventListener('pointermove', (event) => {
+      if (centres.length === 0) measure();
+      pointer = { x: event.clientX, y: event.clientY };
+      if (!frame) frame = requestAnimationFrame(update);
+    });
+    area.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      for (const letter of letters) letter.style.fontWeight = '';
+    });
+  }
+</script>

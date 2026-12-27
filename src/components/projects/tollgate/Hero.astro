@@ -1,0 +1,319 @@
+---
+const plates = [
+  { y: 315, accent: false, badge: false },
+  { y: 248, accent: true, badge: false },
+  { y: 181, accent: false, badge: false },
+  { y: 114, accent: false, badge: true },
+];
+---
+
+<div class="panel relative isolate overflow-hidden rounded-xl border border-line" data-spotlight data-loop>
+  <div class="glow" aria-hidden="true"></div>
+  <svg
+    viewBox="-24 0 648 448"
+    class="relative mx-auto block h-auto w-full max-w-3xl"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="tg-glass" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0" class="stop-top"></stop>
+        <stop offset="1" class="stop-bottom"></stop>
+      </linearGradient>
+      <linearGradient id="tg-accent" x1="0" y1="0" x2="1" y2="0.5">
+        <stop offset="0" class="stop-accent-top"></stop>
+        <stop offset="1" class="stop-accent-bottom"></stop>
+      </linearGradient>
+
+      <path
+        id="tg-plate"
+        d="M-147 -7L-13 -76Q0 -83 13 -76L147 -7Q160 0 147 7L13 76Q0 83 -13 76L-147 7Q-160 0 -147 -7Z"
+      ></path>
+      <path
+        id="tg-rim"
+        d="M-153 0V17Q-153 21 -147 24L-13 93Q0 100 13 93L147 24Q153 21 153 17V0"
+      ></path>
+
+      <g id="tg-ticks" stroke-width="1.2">
+        <path d="M20 80v8"></path>
+        <path d="M25 77.43v8"></path>
+        <path d="M30 74.86v8"></path>
+        <path d="M35 72.29v8"></path>
+        <path d="M40 69.72v8"></path>
+        <path d="M45 67.15v8"></path>
+        <path d="M50 64.58v8"></path>
+        <path d="M55 62.01v8"></path>
+        <path d="M60 59.44v8"></path>
+        <path d="M65 56.87v8"></path>
+        <path d="M70 54.3v8"></path>
+        <path d="M75 51.73v8"></path>
+      </g>
+
+      <g id="tg-leds" stroke="none">
+        <circle cx="-134" cy="23" r="2.8"></circle>
+        <circle cx="-124" cy="28.14" r="2.8"></circle>
+        <circle cx="-114" cy="33.28" r="2.8"></circle>
+      </g>
+
+      <g id="tg-logo" transform="matrix(1 .51 -1 .51 0 0)" stroke="none">
+        <rect x="-48" y="-38" width="96" height="17" rx="3"></rect>
+        <rect x="-32" y="-10" width="64" height="17" rx="3"></rect>
+        <rect x="-16" y="18" width="32" height="17" rx="3"></rect>
+      </g>
+    </defs>
+
+    <g>
+      <ellipse
+        cx="300"
+        cy="236"
+        rx="250"
+        ry="90"
+        class="orbitFlow stroke-accent/35"
+        stroke-width="1.2"
+        stroke-dasharray="2 10"></ellipse>
+      <ellipse cx="300" cy="236" rx="205" ry="74" class="stroke-line-strong" stroke-width="1"></ellipse>
+      <ellipse
+        cx="300"
+        cy="236"
+        rx="160"
+        ry="58"
+        class="stroke-line-strong/70"
+        stroke-width="1"
+        stroke-dasharray="2 6"></ellipse>
+      <circle cx="122.5" cy="273" r="2.6" class="fill-accent/70"></circle>
+      <circle cx="477.5" cy="273" r="2.6" class="fill-accent/50"></circle>
+      <circle cx="83.5" cy="281" r="2" class="fill-accent/45"></circle>
+      <circle cx="516.5" cy="191" r="2.4" class="fill-accent/60"></circle>
+    </g>
+
+    <g class="stroke-line-strong" stroke-width="1" stroke-dasharray="4 5">
+      <path d="M147 114v208M453 114v208M300 34v371"></path>
+    </g>
+
+    <g class="stroke-accent/45" stroke-width="1.6">
+      <path
+        d="M0 195l111 57q10 5 22 0l85 -44M0 168l111 57q10 5 22 0l85 -44M0 222l111 57q10 5 22 0l85 -44M0 249l111 57q10 5 22 0l85 -44"
+      ></path>
+      <g transform="translate(600 450) rotate(180)">
+        <path
+          d="M0 195l111 57q10 5 22 0l85 -44M0 168l111 57q10 5 22 0l85 -44M0 222l111 57q10 5 22 0l85 -44M0 249l111 57q10 5 22 0l85 -44"
+        ></path>
+      </g>
+    </g>
+
+    <g class="fill-surface stroke-accent/80" stroke-width="1.4">
+      <circle cx="0" cy="168" r="3.2"></circle>
+      <circle cx="0" cy="195" r="3.2"></circle>
+      <circle cx="0" cy="222" r="3.2"></circle>
+      <circle cx="0" cy="249" r="3.2"></circle>
+      <g transform="translate(600 450) rotate(180)">
+        <circle cx="0" cy="168" r="3.2"></circle>
+        <circle cx="0" cy="195" r="3.2"></circle>
+        <circle cx="0" cy="222" r="3.2"></circle>
+        <circle cx="0" cy="249" r="3.2"></circle>
+      </g>
+    </g>
+
+    <g class="stroke-accent" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 490">
+      <path class="sigA" d="M0 195l111 57q10 5 22 0l85 -44"></path>
+      <path class="sigB" d="M0 249l111 57q10 5 22 0l85 -44"></path>
+      <g transform="translate(600 450) rotate(180)">
+        <path class="sigA" d="M0 195l111 57q10 5 22 0l85 -44"></path>
+        <path class="sigB" d="M0 249l111 57q10 5 22 0l85 -44"></path>
+      </g>
+    </g>
+
+    {
+      plates.map((plate) => (
+        <g transform={`translate(300 ${plate.y})`}>
+          {plate.accent ? (
+            <>
+              <use href="#tg-rim" class="fill-accent stroke-accent" stroke-width="1.4" />
+              <path d="M0 96L0 73L151 -2V17L147 24L13 93Z" class="fill-accent/45" />
+              <use href="#tg-plate" fill="url(#tg-accent)" class="stroke-accent" stroke-width="1.4" />
+              <use href="#tg-plate" transform="scale(.92)" class="stroke-accent-ink/55" stroke-width="1.2" />
+              <use href="#tg-ticks" class="stroke-accent-ink/80" />
+              <use href="#tg-leds" class="fill-accent-ink" />
+            </>
+          ) : (
+            <>
+              <use href="#tg-rim" class="fill-accent-soft stroke-accent/60" stroke-width="1.4" />
+              <path d="M0 96L0 73L151 -2V17L147 24L13 93Z" class="fill-accent/25" />
+              <use href="#tg-plate" fill="url(#tg-glass)" class="stroke-accent/70" stroke-width="1.4" />
+              <use href="#tg-plate" transform="scale(.92)" class="stroke-fg/20" stroke-width="1.2" />
+              <use href="#tg-ticks" class="stroke-accent/75" />
+              <use href="#tg-leds" class="fill-accent" />
+              {plate.badge && <use href="#tg-logo" class="fill-accent" />}
+            </>
+          )}
+        </g>
+      ))
+    }
+
+    <g>
+      <circle cx="300" cy="18" r="6" class="ping stroke-accent" stroke-width="1.2"></circle>
+      <circle cx="300" cy="18" r="3" class="fill-accent"></circle>
+    </g>
+
+    <g class="labels">
+      <text x="6" y="150">OTLP IN</text>
+      <text x="525" y="304">EXPORT</text>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .panel {
+    background-color: var(--surface);
+    background-image:
+      radial-gradient(var(--hero-dot) 1px, transparent 1.2px),
+      linear-gradient(
+        115deg,
+        var(--hero-edge),
+        var(--hero-mid) 45%,
+        var(--hero-edge)
+      );
+    background-size:
+      18px 18px,
+      100% 100%;
+    background-position: center;
+    border-color: var(--line);
+    transition: border-color 400ms var(--ease-out);
+  }
+
+  .panel:hover {
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+  }
+
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      20rem circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in oklab, var(--accent) 28%, var(--accent-soft)),
+      transparent 70%
+    );
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    top: -28%;
+    left: 50%;
+    z-index: -1;
+    width: min(92%, 46rem);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: var(--radius-full);
+    background: radial-gradient(closest-side, var(--hero-glow), transparent);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .stop-top {
+    stop-color: color-mix(in oklab, var(--accent) 16%, var(--surface));
+  }
+
+  .stop-bottom {
+    stop-color: color-mix(in oklab, var(--accent) 38%, var(--surface));
+  }
+
+  .stop-accent-top {
+    stop-color: var(--accent);
+  }
+
+  .stop-accent-bottom {
+    stop-color: color-mix(in oklab, var(--accent) 72%, var(--surface));
+  }
+
+  .labels text {
+    fill: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .orbitFlow {
+    animation: orbit 14s linear infinite;
+  }
+
+  @keyframes orbit {
+    to {
+      stroke-dashoffset: -120;
+    }
+  }
+
+  .ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ping 3.6s var(--ease-out) infinite;
+  }
+
+  @keyframes ping {
+    0% {
+      transform: scale(0.5);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  .sigA {
+    animation: packet-a 3.4s linear infinite;
+  }
+
+  .sigB {
+    stroke-dashoffset: -120;
+    animation: packet-b 3.4s linear infinite;
+  }
+
+  @keyframes packet-a {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -504;
+    }
+  }
+
+  @keyframes packet-b {
+    from {
+      stroke-dashoffset: -120;
+    }
+    to {
+      stroke-dashoffset: -624;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel {
+      transition: none;
+    }
+
+    .orbitFlow,
+    .ping,
+    .sigA,
+    .sigB {
+      animation: none;
+    }
+
+    .ping {
+      opacity: 0.35;
+    }
+
+    .sigA {
+      stroke-dashoffset: -120;
+    }
+
+    .sigB {
+      stroke-dashoffset: -190;
+    }
+  }
+</style>

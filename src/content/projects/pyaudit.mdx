@@ -1,0 +1,75 @@
+---
+title: PyAudit
+subtitle: A Python code quality report, before and after a refactor
+summary: Compare two real audit reports for a shopping cart function. Select a finding to locate its source line and see how a refactor changes the score.
+category: Developer tools
+accent: amber
+order: 5
+social: ../../assets/projects/pyaudit/social.png
+stack: [Python, Flask, Pylint, Radon]
+highlight: { value: '5 → 0', label: 'lint findings cleared on the included fixture' }
+metrics:
+  - { value: '96 → 100', label: 'Health score' }
+  - { value: '5 → 0', label: 'Lint findings' }
+  - { value: '65.54 → 74.15', label: 'Maintainability index' }
+  - { value: '4 → 4', label: 'Cyclomatic complexity' }
+links:
+  source: https://github.com/raorupesh/PyAudit
+---
+
+import Demo from '@/components/mdx/Demo.astro';
+import ReportCompare from '@/components/projects/pyaudit/ReportCompare.tsx';
+
+## Review the change
+
+<Demo title="Original or refactored" description="Pick a finding to jump to its line. Diff view shows both versions side by side.">
+  <ReportCompare client:visible />
+</Demo>
+
+## Read beyond the score
+
+The original has five lint findings. The unused import costs one point, and the unused import line also contributes to the dead code score. Removing it and simplifying the return path clears the report. Both functions still have a complexity score of four.
+
+[Explore the audit design ↗](https://github.com/raorupesh/PyAudit/blob/main/docs/README.md)
+
+<details>
+  <summary>The five lint findings</summary>
+
+  | Line | Symbol | Category | Message |
+  | ---- | ------ | -------- | ------- |
+  | L1 | `missing-module-docstring` | convention | Missing module docstring |
+  | L3 | `missing-function-docstring` | convention | Missing function or method docstring |
+  | L8 | `no-else-return` | refactor | Unnecessary "else" after "return", remove the "else" and de-indent the code inside it |
+  | L8 | `singleton-comparison` | convention | Comparison `discount == True` should be `discount is True` if checking for the singleton value True, or `discount` if testing for truthiness |
+  | L1 | `unused-import` | warning | Unused import math |
+
+</details>
+
+<details>
+  <summary>Both reports, check by check</summary>
+
+  The checks combine Pylint lint findings with Radon complexity and maintainability figures.
+
+  | Check | Original | Refactored |
+  | ----- | -------- | ---------- |
+  | Health score | 96/100 | 100/100 |
+  | Lint findings | 5 | 0 |
+  | — warning | 1 | 0 |
+  | — convention | 3 | 0 |
+  | — refactor | 1 | 0 |
+  | Unused lines | 1 of 14 | 0 of 9 |
+  | Average complexity (`total`) | 4 | 4 |
+  | Complexity risk | low | low |
+  | Maintainability index | 65.54 | 74.15 |
+
+</details>
+
+## What a clean report does not prove
+
+A clean static report cannot establish behavioral equivalence. These are captured reports with no test coverage run or dependency manifest, so the scores reflect the available checks only. No code is uploaded.
+
+## What I would test next
+
+The sample returns 27 for a discounted cart of 10 and 20. Before merging, I would test an empty cart, negative prices and a cart without a discount.
+
+[Design and roadmap ↗](https://github.com/raorupesh/PyAudit/blob/main/ENGINEERING.md)

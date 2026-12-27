@@ -1,0 +1,66 @@
+---
+// A query split into trigrams: a three-character window slides across the term.
+const query = 'extract_trigrams';
+const CHAR = 10;
+const startX = 160 - (query.length * CHAR) / 2;
+const grams = ['ext', 'tra', 'gra', 'ams'];
+---
+
+<svg viewBox="0 0 320 180" class="size-full" aria-hidden="true">
+  <rect x="24" y="40" width="272" height="44" rx="22" class="fill-surface stroke-line-strong" />
+  <circle cx="48" cy="62" r="6" fill="none" stroke="currentColor" stroke-width="1.75" />
+  <path d="M52.5 66.5L57 71" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+  <rect class="window" x={startX - 2} y="50" width={CHAR * 3 + 4} height="24" rx="5" />
+  {
+    [...query].map((c, i) => (
+      <text x={startX + i * CHAR + CHAR / 2} y="67" text-anchor="middle" class="fill-fg font-mono" font-size="16">
+        {c}
+      </text>
+    ))
+  }
+  {
+    grams.map((g, i) => (
+      <g class={`gram g${i}`} transform={`translate(${46 + i * 60} 112)`}>
+        <rect width="48" height="26" rx="13" class="fill-raised stroke-line" />
+        <text x="24" y="17.5" text-anchor="middle" class="fill-muted font-mono" font-size="12">
+          {g}
+        </text>
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .window {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+  }
+  .gram {
+    transition:
+      opacity 400ms var(--ease-out),
+      translate 400ms var(--ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .window {
+      animation: slide 3.2s steps(13, jump-none) infinite alternate;
+    }
+    :global(.group:hover) .window {
+      animation-duration: 1.4s;
+    }
+    .gram {
+      opacity: 0.5;
+    }
+    :global(.group:hover) .gram {
+      opacity: 1;
+      translate: 0 -4px;
+    }
+    :global(.group:hover) .g1 { transition-delay: 60ms; }
+    :global(.group:hover) .g2 { transition-delay: 120ms; }
+    :global(.group:hover) .g3 { transition-delay: 180ms; }
+  }
+  @keyframes slide {
+    to {
+      translate: 130px 0;
+    }
+  }
+</style>

@@ -1,0 +1,405 @@
+---
+import { getCollection } from 'astro:content';
+import Emphasis from '@/components/Emphasis.astro';
+import DotField from '@/components/home/DotField.astro';
+import WeightName from '@/components/home/WeightName.astro';
+import Icon from '@/components/Icon.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ProjectMark from '@/components/ProjectMark.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { site } from '@/config/site';
+import Base from '@/layouts/Base.astro';
+
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
+
+const projects = (await getCollection('projects')).sort(byOrder);
+const repos = (await getCollection('repos')).sort(byOrder);
+const experience = (await getCollection('experience')).sort(byOrder);
+const education = (await getCollection('education')).sort(byOrder);
+const skills = (await getCollection('skills')).sort(byOrder);
+const publications = await getCollection('publications');
+// The testimonial with order 1 is featured as the pull quote.
+const [featuredEntry, ...otherEntries] = (await getCollection('testimonials')).sort(byOrder);
+if (!featuredEntry) throw new Error('src/content/testimonials.yaml needs at least one testimonial');
+const featured = featuredEntry.data;
+const others = otherEntries.map((entry) => entry.data);
+
+const links = [
+  { href: site.resume, label: 'Resume (PDF)', icon: 'file' },
+  { href: site.social.github, label: 'GitHub', icon: 'github' },
+  { href: site.social.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+  { href: `mailto:${site.email}`, label: 'Email', icon: 'mail' },
+] as const;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: Astro.site?.href,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Seattle', addressRegion: 'WA', addressCountry: 'US' },
+  alumniOf: education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.data.school })),
+  sameAs: [site.social.github, site.social.linkedin],
+  knowsAbout: site.knowsAbout,
+};
+---
+
+<Base title={site.title} description={site.description} jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section data-loop class="hero relative isolate grid min-h-[calc(100svh-4rem)] place-items-center overflow-hidden">
+    <DotField />
+    <div class="container-page py-24">
+      <div class="stagger flex flex-col items-center text-center">
+        <p class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-xs tracking-wider text-muted uppercase">
+          <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-2.5 py-1 backdrop-blur">
+            <span class="pulse relative size-1.5 rounded-full bg-ok" aria-hidden="true"></span>
+            {site.availability}
+          </span>
+          <span>{site.role}</span>
+          <span class="text-faint" aria-hidden="true">/</span>
+          <span>{site.location}</span>
+        </p>
+        <div class="mt-6">
+          <WeightName name={site.name} />
+        </div>
+        <div class="mt-12 flex flex-wrap items-center justify-center gap-2">
+          <a
+            href="#work"
+            data-magnetic="0.3"
+            class="group inline-flex h-12 items-center gap-2 rounded-full bg-primary pr-4 pl-6 font-medium text-primary-ink transition-[translate,scale] duration-300 ease-out active:scale-95"
+          >
+            Work
+            <span class="grid size-7 place-items-center rounded-full bg-primary-ink/15 transition-transform group-hover:translate-y-0.5">
+              <Icon name="arrow-right" size={15} class="rotate-90" />
+            </span>
+          </a>
+          {
+            links.map((link) => (
+              <a
+                href={link.href}
+                data-magnetic="0.35"
+                aria-label={link.label}
+                title={link.label}
+                class="grid size-12 place-items-center rounded-full border border-line bg-surface/70 text-muted backdrop-blur transition-[color,border-color,translate] duration-300 ease-out hover:border-line-strong hover:text-fg"
+              >
+                <Icon name={link.icon} size={18} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <span
+      class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-faint md:block"
+      aria-hidden="true"
+    >
+      <span class="mouse relative block h-9 w-6 rounded-full border-[1.5px] border-current"></span>
+    </span>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="container-page py-16 md:py-28" aria-labelledby="work-title">
+    <SectionHeading id="work-title" index="01" title="Work">
+      <p class="font-mono text-xs text-faint">{projects.length} case studies</p>
+    </SectionHeading>
+
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} large={i === 0} />)}
+    </div>
+
+    <ul class="mt-4 grid gap-4 md:grid-cols-2 lg:mt-5 lg:grid-cols-4 lg:gap-5">
+      {
+        repos.map((repo) => (
+          <li
+            data-spotlight
+            class="tile reveal group relative isolate flex items-center gap-4 overflow-hidden rounded-xl border border-line bg-surface p-4 shadow-tile transition-colors hover:border-line-strong"
+          >
+            <ProjectMark id={repo.id} tone="neutral" class="size-10 rounded-md transition-colors group-hover:text-fg" />
+            <div class="min-w-0 flex-1">
+              <a href={repo.data.url} class="stretched-link font-medium" title={repo.data.summary}>
+                {repo.data.title}
+              </a>
+              <p class="truncate font-mono text-xs text-faint">{repo.data.stack.slice(0, 2).join(' · ')}</p>
+            </div>
+            <Icon
+              name="github"
+              size={16}
+              class="shrink-0 text-faint transition-colors group-hover:text-fg"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="container-page py-16 md:py-28" aria-labelledby="experience-title">
+    <SectionHeading id="experience-title" index="02" title="Experience" />
+    <ol>
+      {
+        experience.map(({ data }) => {
+          const [role, ...earlier] = data.roles;
+          return (
+            <li class="reveal grid gap-6 border-t border-line py-8 first:border-t-0 first:pt-0 md:py-10 md:first:pt-0 lg:grid-cols-[10rem_minmax(0,1fr)_minmax(0,30rem)] lg:gap-10">
+              <p class="text-sm text-faint tabular-nums lg:pt-1.5">
+                {data.start} – {data.end}
+              </p>
+              <div>
+                <h3 class="text-xl font-semibold text-balance">{role}</h3>
+                <p class="mt-1 text-muted">
+                  {data.company} <span class="text-faint">· {data.location}</span>
+                </p>
+                {earlier.length > 0 && (
+                  <p class="mt-3 inline-flex items-center gap-2 rounded-full bg-raised px-3 py-1 text-xs text-muted">
+                    <Icon name="arrow-up-right" size={12} class="text-accent" />
+                    Promoted from {earlier.join(', ')}
+                  </p>
+                )}
+              </div>
+              <ul class="grid content-start gap-3 text-muted">
+                {data.highlights.map((line) => (
+                  <li class="flex gap-3">
+                    <span class="mt-[0.7em] h-px w-3 shrink-0 bg-line-strong" aria-hidden="true" />
+                    <span class="text-pretty">
+                      <Emphasis text={line} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container-page py-16 md:py-28" aria-labelledby="about-title">
+    <SectionHeading id="about-title" index="03" title="About" />
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-16">
+      <div class="reveal">
+        <h3 class="label">Stack</h3>
+        <dl class="mt-5 grid gap-4">
+          {
+            skills.map(({ data }) => (
+              <div>
+                <dt class="sr-only">{data.group}</dt>
+                <dd>
+                  <ul class="flex flex-wrap gap-1.5" aria-label={data.group}>
+                    {data.items.map((item) => (
+                      <li class="rounded-md border border-line bg-surface px-2 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-fg">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="reveal">
+        <h3 class="label">Education</h3>
+        <ul class="mt-5">
+          {
+            education.map(({ data }) => (
+              <li class="group/edu relative pb-7 pl-6 last:pb-0">
+                {/* Rail from this dot's centre to the next dot's centre; the dot sits on top with a gap ring. */}
+                <span
+                  class="absolute top-[9px] -bottom-[9px] left-[3.5px] w-px bg-line group-last/edu:hidden"
+                  aria-hidden="true"
+                />
+                <span class="absolute top-[5px] left-0 size-2 rounded-full bg-accent ring-4 ring-bg" aria-hidden="true" />
+                <p class="font-mono text-xs text-faint">{data.end}</p>
+                <p class="mt-1 font-medium">{data.degree}</p>
+                <p class="text-sm text-muted">{data.school}</p>
+                <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="Honours">
+                  {data.honors.map((h) => (
+                    <li class="rounded-full bg-raised px-2.5 py-0.5 text-xs text-muted">{h}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <h3 class="label">Publications</h3>
+        <ul class="mt-5 grid gap-3">
+          {
+            publications.map(({ data }) => (
+              <li class="group relative rounded-lg border border-line p-4 transition-colors hover:border-line-strong">
+                <a href={data.url} class="stretched-link text-sm font-medium">
+                  {data.title}
+                </a>
+                <p class="mt-2 flex items-center justify-between gap-3 font-mono text-xs text-faint">
+                  {data.venue} · {data.date}
+                  <Icon name="arrow-up-right" size={14} class="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kind words -->
+  <section class="container-page py-16 md:py-28" aria-labelledby="words-title">
+    <SectionHeading id="words-title" index="04" title="Kind words">
+      <a
+        href={site.social.recommendations}
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-faint transition-colors hover:text-fg"
+      >
+        LinkedIn <Icon name="arrow-up-right" size={13} />
+      </a>
+    </SectionHeading>
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
+      <figure class="reveal">
+        <blockquote class="-indent-[0.42em] text-2xl leading-snug font-medium tracking-tight text-balance md:text-3xl md:leading-tight">
+          <span class="text-accent" aria-hidden="true">“</span>{featured.quote}<span class="text-accent" aria-hidden="true">”</span>
+        </blockquote>
+        <figcaption class="mt-8 flex items-center gap-3 text-sm">
+          <span class="h-px w-8 bg-accent" aria-hidden="true"></span>
+          <span><span class="font-medium">{featured.name}</span> <span class="text-faint">· {featured.role}</span></span>
+        </figcaption>
+      </figure>
+      <div class="grid content-start gap-10 md:grid-cols-2 lg:grid-cols-1 lg:border-l lg:border-line lg:pl-12">
+        {
+          others.map((t) => (
+            <figure class="reveal">
+              <blockquote class="text-lg text-pretty text-muted">“{t.quote}”</blockquote>
+              <figcaption class="mt-4 flex items-center gap-3 text-sm">
+                <span class="h-px w-5 bg-line-strong" aria-hidden="true" />
+                <span>
+                  <span class="font-medium">{t.name}</span> <span class="text-faint">· {t.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact relative isolate overflow-hidden border-t border-line" aria-labelledby="contact-title">
+    <div class="container-page py-24 md:py-36">
+      <div class="reveal">
+        <h2 id="contact-title" class="flex items-baseline gap-4 text-3xl font-semibold">
+          <span class="font-mono text-sm font-normal text-decor">05</span> Let’s talk.
+        </h2>
+        <a
+          href={`mailto:${site.email}`}
+          class="email group mt-8 inline-flex max-w-full items-center gap-4 text-xl font-semibold tracking-tight md:gap-6 md:text-3xl"
+        >
+          <span class="min-w-0 [overflow-wrap:anywhere]">{site.email}</span>
+          <span
+            data-magnetic="0.4"
+            class="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-ink transition-[translate,scale] duration-300 ease-out group-hover:scale-110 md:size-16"
+            aria-hidden="true"
+          >
+            <Icon name="arrow-up-right" size={24} />
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    z-index: -1;
+    width: min(64rem, 120vw);
+    aspect-ratio: 2 / 1;
+    translate: -50% -50%;
+    border-radius: var(--radius-full);
+    background: radial-gradient(closest-side, var(--accent-soft), transparent);
+  }
+
+  .mouse::after {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 2px;
+    height: 0.4rem;
+    margin-left: -1px;
+    border-radius: var(--radius-full);
+    background: currentColor;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--ok);
+      animation: pulse 2s var(--ease-out) infinite;
+    }
+    .mouse::after {
+      animation: wheel 1.8s var(--ease-in-out) infinite;
+    }
+  }
+
+  @keyframes pulse {
+    to {
+      scale: 3.5;
+      opacity: 0;
+    }
+  }
+  @keyframes wheel {
+    0% {
+      opacity: 0;
+      translate: 0 -2px;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(14rem circle at var(--x, 50%) var(--y, 50%), var(--accent-soft), transparent 70%);
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out);
+  }
+  .tile:hover::before {
+    opacity: 1;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 60% 80% at 80% 50%, black, transparent 70%);
+  }
+
+  .email > span:first-child {
+    background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 3px no-repeat;
+    transition: background-size 600ms var(--ease-out);
+    padding-bottom: 0.1em;
+  }
+  .email:hover > span:first-child,
+  .email:focus-visible > span:first-child {
+    background-size: 100% 3px;
+  }
+</style>

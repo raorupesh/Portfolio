@@ -1,0 +1,45 @@
+---
+/**
+ * Renders a line where **marked phrases** are emphasised. The phrase brightens as it scrolls into
+ * view, over an accent band in dark mode; light mode uses weight alone. Scroll-driven CSS, static where
+ * unsupported or motion is reduced.
+ */
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const parts = text.split('**');
+if (parts.length % 2 === 0) throw new Error(`Unbalanced ** in "${text}"`);
+---
+
+{parts.map((part, i) => (i % 2 === 1 ? <strong>{part}</strong> : part))}
+
+<style>
+  strong {
+    font-weight: 600;
+    color: var(--fg);
+    /* A marker band behind the lower half of the words; it reads as emphasis, not as a link. */
+    background: linear-gradient(light-dark(transparent, var(--accent-soft)), light-dark(transparent, var(--accent-soft))) no-repeat 0 72% / 100% 42%;
+    padding-inline: 0.12em;
+    margin-inline: -0.12em;
+    box-decoration-break: clone;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      strong {
+        animation: emphasise linear both;
+        animation-timeline: view();
+        animation-range: entry 60% cover 40%;
+      }
+    }
+  }
+
+  @keyframes emphasise {
+    from {
+      color: var(--muted);
+      background-size: 0% 42%;
+    }
+  }
+</style>

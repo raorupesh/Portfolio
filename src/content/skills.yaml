@@ -1,0 +1,20 @@
+- id: languages
+  order: 1
+  group: Languages
+  items: [Go, C#, Python, C++20, TypeScript, SQL]
+- id: backend
+  order: 2
+  group: Backend
+  items: [ASP.NET Core, FastAPI, Node.js, gRPC, OpenTelemetry]
+- id: data
+  order: 3
+  group: Data
+  items: [PostgreSQL, Redis, SQLite, MongoDB]
+- id: frontend
+  order: 4
+  group: Frontend
+  items: [React, Next.js, Angular, Flutter]
+- id: platform
+  order: 5
+  group: Platform
+  items: [Docker, Azure DevOps, AWS, CI/CD, Prometheus]

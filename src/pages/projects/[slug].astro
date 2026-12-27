@@ -1,0 +1,203 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import Icon from '@/components/Icon.astro';
+import ProjectMark from '@/components/ProjectMark.astro';
+import { site } from '@/config/site';
+import Base from '@/layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] as CollectionEntry<'projects'> },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  next: CollectionEntry<'projects'>;
+}
+
+const { project, next } = Astro.props;
+const { id, data } = project;
+const { Content, headings } = await render(project);
+
+// "before → after" metrics show the result large and where it started small.
+const change = (value: string) => {
+  const [from, to] = value.split(' → ');
+  if (from === undefined || to === undefined) return undefined;
+  return { to, note: from === to ? 'unchanged' : `from ${from}` };
+};
+const metrics = data.metrics.map((m) => ({ ...m, change: change(m.value) }));
+
+// Every case study ships a signature hero at src/components/projects/<id>/Hero.astro.
+const heroes = import.meta.glob<{ default: AstroComponentFactory }>('/src/components/projects/*/Hero.astro', {
+  eager: true,
+});
+const heroModule = heroes[`/src/components/projects/${id}/Hero.astro`];
+if (!heroModule) throw new Error(`Missing src/components/projects/${id}/Hero.astro`);
+const Hero = heroModule.default;
+
+const toc = headings.filter((h) => h.depth === 2);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: `${data.title}: ${data.subtitle}`,
+  description: data.summary,
+  codeRepository: data.links.source,
+  programmingLanguage: data.stack,
+  url: new URL(`/projects/${id}/`, Astro.site).href,
+  author: { '@type': 'Person', name: site.name, url: Astro.site?.href },
+};
+---
+
+<Base
+  title={`${data.title}: ${data.subtitle} | ${site.name}`}
+  description={data.summary}
+  image={data.social}
+  type="article"
+  accent={data.accent}
+  jsonLd={jsonLd}
+>
+  <article data-project={id}>
+    <header class="container-page grid gap-10 pt-8 md:pt-10 lg:grid-cols-[minmax(0,1fr)_27rem] lg:items-end lg:gap-14">
+      <div class="min-w-0">
+        <a href="/#work" class="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
+          <Icon name="arrow-left" size={15} class="transition-transform group-hover:-translate-x-0.5" /> All work
+        </a>
+
+        <div class="mt-8 flex items-center gap-4">
+          <span data-vt="logo" data-vt-id={id} class="block">
+            <ProjectMark id={id} class="size-14 rounded-lg md:size-16" />
+          </span>
+          <p class="text-sm text-muted">{data.category}</p>
+        </div>
+
+        <h1 class="mt-6 text-4xl font-semibold tracking-tighter">
+          <span data-vt="title" data-vt-id={id} class="vt-text inline-block">{data.title}</span>
+        </h1>
+        <div class="stagger">
+          <p class="mt-3 text-2xl text-balance text-muted">{data.subtitle}</p>
+          <ul class="mt-6 flex flex-wrap gap-1.5" aria-label="Stack">
+            {data.stack.map((item) => <li class="rounded-full bg-raised px-2.5 py-1 font-mono text-xs text-muted">{item}</li>)}
+          </ul>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={data.links.source}
+              class="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <Icon name="github" /> Source on GitHub
+            </a>
+            {
+              data.links.writeup && (
+                <a
+                  href={data.links.writeup}
+                  download
+                  class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 font-medium transition-colors hover:border-line-strong hover:bg-raised"
+                >
+                  <Icon name="download" /> Full write-up
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Key results sit beside the title; hairlines come from the grid gap over a line-coloured backdrop. -->
+      <dl
+        class:list={[
+          'grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line shadow-tile lg:grid-cols-2',
+          metrics.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-4',
+        ]}
+        aria-label="Key results"
+      >
+        {
+          metrics.map((m, i) => (
+            <div
+              class:list={[
+                'flex flex-col-reverse justify-end gap-1.5 bg-surface p-5',
+                metrics.length === 3 && i === 2 && 'col-span-2 md:col-span-1 lg:col-span-2',
+              ]}
+            >
+              <dt class="text-sm text-muted">
+                {m.label}
+                {m.note && <span class="mt-0.5 block text-xs text-faint">{m.note}</span>}
+              </dt>
+              <dd class="flex flex-wrap items-baseline gap-x-2 text-2xl font-semibold tracking-tight text-accent tabular-nums md:text-3xl">
+                {m.change ? (
+                  <>
+                    <span class="order-2 font-mono text-xs font-normal tracking-normal text-faint">{m.change.note}</span>
+                    <span>{m.change.to}</span>
+                  </>
+                ) : (
+                  m.value
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <div class="container-page mt-10 md:mt-12">
+      <Hero />
+    </div>
+
+    <div class="container-page mt-14 grid gap-12 md:mt-20 lg:grid-cols-[13rem_1fr] lg:gap-16">
+      <nav aria-label="On this page" class="hidden lg:block">
+        <div class="sticky top-24">
+          <p class="label">On this page</p>
+          <ol class="mt-4 grid gap-2 border-l border-line text-sm">
+            {
+              toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`} class="-ml-px block border-l border-transparent pl-4 text-muted transition-colors hover:border-accent hover:text-fg">
+                    {h.text}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </nav>
+
+      <div class="prose min-w-0">
+        <Content />
+        {
+          data.links.license && (
+            <p class="text-sm text-faint">
+              Project code is released under its <a href={data.links.license}>license</a>.
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </article>
+
+  <nav aria-label="Next project" class="container-page mt-24 mb-20 md:mt-32">
+    <a
+      href={`/projects/${next.id}/`}
+      data-accent={next.data.accent}
+      class="group relative flex items-center gap-6 overflow-hidden rounded-xl border border-line bg-surface p-6 shadow-tile transition-colors hover:border-line-strong md:p-10"
+    >
+      <span data-vt="logo" data-vt-id={next.id} class="block shrink-0">
+        <ProjectMark id={next.id} class="size-14 rounded-lg" />
+      </span>
+      <span class="min-w-0 flex-1">
+        <span class="label">Next case study</span>
+        <span class="mt-1 block text-2xl font-semibold md:text-3xl">
+          <span data-vt="title" data-vt-id={next.id} class="vt-text inline-block">{next.data.title}</span>
+        </span>
+        <span class="block text-muted">{next.data.subtitle}</span>
+      </span>
+      <span
+        class="grid size-12 shrink-0 place-items-center rounded-full border border-line transition-all duration-500 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"
+        aria-hidden="true"
+      >
+        <Icon name="arrow-right" size={20} />
+      </span>
+    </a>
+  </nav>
+</Base>

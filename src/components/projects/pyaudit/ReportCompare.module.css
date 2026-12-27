@@ -1,0 +1,13 @@
+/* Keep the article's long-form styles from restyling the demo's code lines and heading. */
+.island h3 {
+  margin-top: 0;
+}
+
+.island code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+}

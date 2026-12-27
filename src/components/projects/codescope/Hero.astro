@@ -1,0 +1,268 @@
+---
+const query = 'extract_trigrams';
+const trigrams = Array.from({ length: query.length - 2 }, (_, i) => query.slice(i, i + 3));
+---
+
+<div
+  data-loop
+  class="cs-spot relative isolate overflow-hidden rounded-xl border border-line bg-surface shadow-card"
+  data-spotlight
+  aria-hidden="true"
+>
+  <div class="flex items-center gap-3 border-b border-line px-4 py-3 md:px-6">
+    <span class="flex gap-1.5">
+      <span class="size-2.5 rounded-full bg-line-strong"></span>
+      <span class="size-2.5 rounded-full bg-line-strong"></span>
+      <span class="size-2.5 rounded-full bg-line-strong"></span>
+    </span>
+    <span class="ml-1 font-mono text-xs text-muted">codescope</span>
+  </div>
+
+  <div class="px-4 pt-5 md:px-8 md:pt-8">
+    <div class="flex items-center gap-3 rounded-lg border border-line bg-bg px-4 py-3 md:gap-4 md:px-5 md:py-4">
+      <svg
+        class="size-5 shrink-0 text-faint md:size-6"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.6-3.6"></path>
+      </svg>
+      <p class="min-w-0 flex-1 truncate font-mono text-lg tracking-tight text-fg md:text-2xl">
+        {query}<span class="cs-caret ml-1 inline-block h-[1.1em] w-[0.5em] translate-y-[0.16em] rounded-sm bg-accent"
+        ></span>
+      </p>
+    </div>
+  </div>
+
+  <div class="cs-stage relative px-4 pt-6 pb-7 md:px-8 md:pt-8 md:pb-9">
+    <div class="cs-board grid grid-cols-7 gap-x-1.5 gap-y-2.5 md:gap-x-3 md:gap-y-3">
+      {
+        trigrams.map((tri) => (
+          <span class="cs-chip flex h-9 items-center justify-center rounded-md border border-line bg-surface font-mono text-xs text-muted md:h-11 md:text-sm">
+            {tri}
+          </span>
+        ))
+      }
+      <span class="col-span-7 flex items-center gap-3 py-0.5">
+        <span class="h-px flex-1 bg-line"></span>
+        <svg
+          class="size-3.5 text-faint"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+        <span class="h-px flex-1 bg-line"></span>
+      </span>
+      {trigrams.map(() => <span class="cs-cell h-7 rounded-md border border-line bg-raised md:h-9"></span>)}
+    </div>
+  </div>
+
+  <div
+    class="flex items-center gap-x-2.5 border-t border-line px-4 py-3 font-mono text-xs text-faint md:px-6"
+  >
+    <span class="text-accent">index[ext]</span>
+    <svg
+      class="size-3 text-faint"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M5 12h14M13 6l6 6-6 6"></path>
+    </svg>
+    <span class="text-muted">src/query_engine.cpp</span>
+  </div>
+</div>
+
+<style>
+  /* Cursor-following spotlight over the index; --x/--y come from src/scripts/pointer.ts. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .cs-spot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(18rem circle at var(--x, 50%) var(--y, 50%), var(--accent-soft), transparent 70%);
+      opacity: 0;
+      transition: opacity 300ms var(--ease-out);
+    }
+    .cs-spot:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .cs-stage {
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .cs-chip,
+  .cs-cell {
+    --i: 0;
+  }
+
+  /* Chips 1–14 map to trigram 0–13; the divider is child 15; cells 16–29 map to trigram 0–13. */
+  .cs-board > :nth-child(1),
+  .cs-board > :nth-child(16) {
+    --i: 0;
+  }
+  .cs-board > :nth-child(2),
+  .cs-board > :nth-child(17) {
+    --i: 1;
+  }
+  .cs-board > :nth-child(3),
+  .cs-board > :nth-child(18) {
+    --i: 2;
+  }
+  .cs-board > :nth-child(4),
+  .cs-board > :nth-child(19) {
+    --i: 3;
+  }
+  .cs-board > :nth-child(5),
+  .cs-board > :nth-child(20) {
+    --i: 4;
+  }
+  .cs-board > :nth-child(6),
+  .cs-board > :nth-child(21) {
+    --i: 5;
+  }
+  .cs-board > :nth-child(7),
+  .cs-board > :nth-child(22) {
+    --i: 6;
+  }
+  .cs-board > :nth-child(8),
+  .cs-board > :nth-child(23) {
+    --i: 7;
+  }
+  .cs-board > :nth-child(9),
+  .cs-board > :nth-child(24) {
+    --i: 8;
+  }
+  .cs-board > :nth-child(10),
+  .cs-board > :nth-child(25) {
+    --i: 9;
+  }
+  .cs-board > :nth-child(11),
+  .cs-board > :nth-child(26) {
+    --i: 10;
+  }
+  .cs-board > :nth-child(12),
+  .cs-board > :nth-child(27) {
+    --i: 11;
+  }
+  .cs-board > :nth-child(13),
+  .cs-board > :nth-child(28) {
+    --i: 12;
+  }
+  .cs-board > :nth-child(14),
+  .cs-board > :nth-child(29) {
+    --i: 13;
+  }
+
+  @keyframes cs-chip {
+    0% {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--muted);
+      translate: 0 0;
+    }
+    4% {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      translate: 0 -3px;
+    }
+    12% {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--fg);
+      translate: 0 0;
+    }
+    88% {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--fg);
+      translate: 0 0;
+    }
+    95%,
+    100% {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--muted);
+      translate: 0 0;
+    }
+  }
+
+  @keyframes cs-cell {
+    0%,
+    3% {
+      background: var(--raised);
+      border-color: var(--line);
+    }
+    8% {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    16%,
+    88% {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    95%,
+    100% {
+      background: var(--raised);
+      border-color: var(--line);
+    }
+  }
+
+  @keyframes cs-blink {
+    0%,
+    55% {
+      opacity: 1;
+    }
+    56%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-chip {
+      animation: cs-chip 6.4s var(--ease-out) infinite;
+      animation-delay: calc(var(--i) * 100ms);
+    }
+    .cs-cell {
+      animation: cs-cell 6.4s var(--ease-out) infinite;
+      animation-delay: calc(var(--i) * 100ms + 60ms);
+    }
+    .cs-caret {
+      animation: cs-blink 1.1s steps(1, end) infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-chip {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--fg);
+    }
+    .cs-cell {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+// Five services; on hover the failure cascades from the first node down the chain.
+const nodes = [
+  { x: 40, y: 90 },
+  { x: 100, y: 56 },
+  { x: 160, y: 104 },
+  { x: 220, y: 60 },
+  { x: 280, y: 96 },
+];
+---
+
+<svg viewBox="0 0 320 180" class="size-full" fill="none" aria-hidden="true">
+  <polyline points={nodes.map((n) => `${n.x},${n.y}`).join(' ')} class="stroke-line-strong" stroke-width="1.5" />
+  <polyline
+    class="pulse-line"
+    points={nodes.map((n) => `${n.x},${n.y}`).join(' ')}
+    pathLength="100"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  {
+    nodes.map((n, i) => (
+      <g class={`node n${i}`} transform={`translate(${n.x} ${n.y})`}>
+        <circle r="16" class="halo" />
+        <circle r="8" class="core" />
+      </g>
+    ))
+  }
+  <path d="M24 150H296" class="stroke-line" stroke-dasharray="2 4" />
+</svg>
+
+<style>
+  .core {
+    fill: var(--ok);
+    transition: fill 300ms var(--ease-out);
+  }
+  .halo {
+    fill: var(--ok);
+    opacity: 0.12;
+    transition:
+      fill 300ms var(--ease-out),
+      scale 500ms var(--ease-out);
+  }
+  .n0 .core {
+    fill: var(--warn);
+  }
+  .pulse-line {
+    stroke: var(--critical);
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1.2s var(--ease-in-out);
+  }
+  :global(.group:hover) .pulse-line {
+    stroke-dashoffset: 0;
+  }
+  :global(.group:hover) .core,
+  :global(.group:hover) .halo {
+    fill: var(--critical);
+  }
+  :global(.group:hover) .halo {
+    scale: 1.35;
+  }
+  :global(.group:hover) .n1 :is(.core, .halo) { transition-delay: 250ms; }
+  :global(.group:hover) .n2 :is(.core, .halo) { transition-delay: 500ms; }
+  :global(.group:hover) .n3 :is(.core, .halo) { transition-delay: 750ms; }
+  :global(.group:hover) .n4 :is(.core, .halo) { transition-delay: 1000ms; }
+  :global(.group:hover) .n0 .core {
+    fill: var(--critical);
+  }
+</style>

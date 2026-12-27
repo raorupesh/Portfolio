@@ -1,0 +1,103 @@
+---
+import { nav, site } from '@/config/site';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="site-header sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-xl backdrop-saturate-150">
+  <div class="container-page flex h-16 items-center justify-between gap-6">
+    <a href="/" class="group flex items-center gap-2.5 rounded-md font-medium tracking-tight" aria-label={`${site.name}, home`}>
+      <span
+        class="grid size-7 place-items-center rounded-md bg-fg font-mono text-xs font-semibold text-bg transition-transform duration-300 ease-out group-hover:-rotate-6"
+        aria-hidden="true">RR</span
+      >
+      <span>{site.name}</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-1 text-sm">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} class="rounded-full px-3 py-1.5 text-muted transition-colors hover:bg-raised hover:text-fg">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={site.resume}
+        class="hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm transition-colors hover:border-line-strong hover:bg-raised md:inline-flex"
+      >
+        Resume <Icon name="arrow-up-right" size={14} />
+      </a>
+      <ThemeToggle />
+      <button
+        type="button"
+        popovertarget="mobile-nav"
+        class="grid size-9 place-items-center rounded-full text-muted hover:bg-raised hover:text-fg md:hidden"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" size={18} />
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav"
+    popover
+    aria-label="Main"
+    class="mobile-nav inset-x-3 top-18 bottom-auto m-0 w-auto rounded-xl border border-line bg-surface p-2 text-fg shadow-card md:hidden"
+  >
+    <ul class="grid">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} class="block rounded-md px-4 py-3 text-lg hover:bg-raised">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={site.resume} class="flex items-center justify-between rounded-md px-4 py-3 text-lg hover:bg-raised">
+          Resume <Icon name="arrow-up-right" size={16} />
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Close the mobile menu after choosing a section on the same page.
+  const menu = document.getElementById('mobile-nav');
+  menu?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) menu.hidePopover();
+  });
+</script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-nav {
+      transition:
+        opacity 200ms var(--ease-out),
+        translate 300ms var(--ease-out),
+        display 300ms allow-discrete,
+        overlay 300ms allow-discrete;
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+    .mobile-nav:popover-open {
+      opacity: 1;
+      translate: 0 0;
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
+    }
+  }
+</style>

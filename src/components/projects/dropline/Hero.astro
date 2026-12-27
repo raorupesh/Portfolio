@@ -1,0 +1,317 @@
+---
+import { Image } from 'astro:assets';
+import runner from '../../../assets/projects/dropline/runner.png';
+
+const units = Array.from({ length: 10 }, (_, index) => index);
+const ringTicks = units.map((index) => {
+  const angle = (index / 10) * Math.PI * 2 - Math.PI / 2;
+  const point = (radius: number) => ({
+    x: Number((200 + Math.cos(angle) * radius).toFixed(2)),
+    y: Number((200 + Math.sin(angle) * radius).toFixed(2)),
+  });
+  const from = point(184);
+  const to = point(192);
+  return { x1: from.x, y1: from.y, x2: to.x, y2: to.y };
+});
+---
+
+<section
+  data-loop
+  class="hero relative isolate overflow-hidden rounded-xl border border-line bg-surface"
+  aria-label="Dropline flash sale"
+  data-spotlight
+>
+  <div class="dots pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div
+    class="relative z-10 grid items-center gap-6 px-6 py-10 md:min-h-[30rem] md:grid-cols-[1.04fr_0.96fr] md:gap-4 md:px-12 md:py-12"
+  >
+    <div>
+      <svg class="h-4 w-10 text-accent" viewBox="0 0 40 16" fill="none" aria-hidden="true" focusable="false">
+        <path
+          d="M9 1.5 3 14.5M22 1.5l-6 13M35 1.5l-6 13"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"></path>
+      </svg>
+      <p class="mt-5 text-3xl leading-none font-semibold tracking-tighter text-fg lg:text-4xl">
+        Ten pairs.
+        <span class="mt-2 block text-accent">One thousand<br />requests.</span>
+      </p>
+    </div>
+
+    <div
+      class="visual relative mx-auto aspect-square w-full max-w-[19rem] md:max-w-[28rem]"
+      data-dropline-stage
+    >
+      <div class="disc absolute inset-[8%] overflow-hidden rounded-full bg-(--hero-disc)" aria-hidden="true"></div>
+
+      <svg
+        class="orbit pointer-events-none absolute inset-0 size-full text-accent"
+        viewBox="0 0 400 400"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-opacity="0.16"></circle>
+        <circle
+          cx="200"
+          cy="200"
+          r="176"
+          stroke="currentColor"
+          stroke-opacity="0.45"
+          stroke-width="1.5"
+          stroke-dasharray="2 8"
+          stroke-linecap="round"></circle>
+        <circle
+          cx="200"
+          cy="200"
+          r="176"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-dasharray="120 985.84"
+          transform="rotate(-160 200 200)"></circle>
+        <circle
+          cx="200"
+          cy="200"
+          r="176"
+          stroke="currentColor"
+          stroke-opacity="0.5"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-dasharray="46 1059.84"
+          transform="rotate(20 200 200)"></circle>
+        {
+          ringTicks.map((tick) => (
+            <line
+              x1={tick.x1}
+              y1={tick.y1}
+              x2={tick.x2}
+              y2={tick.y2}
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          ))
+        }
+      </svg>
+
+      <div class="ground-shadow absolute bottom-[14%] left-1/2 h-5 w-[56%] rounded-full" aria-hidden="true"></div>
+
+      <div class="sneaker absolute top-1/2 left-1/2 w-[116%] max-w-none md:w-[122%]">
+        <Image
+          src={runner}
+          alt="Ridge Runner in cream, orange and forest green"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 48rem) 34rem, 24rem"
+          class="h-auto w-full"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div
+        class="slots absolute top-[4%] right-[1%] grid grid-cols-2 gap-1 rounded-lg border border-line bg-surface p-2"
+        aria-hidden="true"
+      >
+        {units.map(() => <span class="slot"></span>)}
+      </div>
+
+      <div
+        class="stock absolute bottom-[4%] left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full border border-line bg-surface py-2 pr-4 pl-3.5 md:bottom-[6%] md:left-[2%] md:translate-x-0"
+      >
+        <span class="relative flex size-2" aria-hidden="true">
+          <span class="stock-ping absolute inset-0 rounded-full bg-accent"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+        </span>
+        <span class="font-mono text-xs font-medium tracking-wide whitespace-nowrap text-fg">10 pairs left</span>
+        <span class="flex items-end gap-1" aria-hidden="true">
+          {units.map(() => <span class="stock-tick"></span>)}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (finePointer.matches && !reducedMotion.matches) {
+    for (const stage of document.querySelectorAll<HTMLElement>('[data-dropline-stage]')) {
+      stage.addEventListener('pointermove', (event) => {
+        const rect = stage.getBoundingClientRect();
+        const dx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+        const dy = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+        stage.style.setProperty('--tilt-x', `${(dx * 9).toFixed(2)}px`);
+        stage.style.setProperty('--tilt-y', `${(dy * 7).toFixed(2)}px`);
+        stage.style.setProperty('--tilt-r', `${(-3 + dx * 2.4).toFixed(2)}deg`);
+      });
+      stage.addEventListener('pointerleave', () => {
+        stage.style.removeProperty('--tilt-x');
+        stage.style.removeProperty('--tilt-y');
+        stage.style.removeProperty('--tilt-r');
+      });
+    }
+  }
+</script>
+
+<style>
+  .hero {
+    background-image: linear-gradient(
+      115deg,
+      var(--hero-edge),
+      var(--hero-mid) 48%,
+      var(--hero-edge)
+    );
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      22rem circle at var(--x, 50%) var(--y, 50%),
+      var(--accent-soft),
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 450ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .hero:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .dots {
+    background-image: radial-gradient(var(--hero-dot) 1px, transparent 1px);
+    background-size: 18px 18px;
+    opacity: 0.55;
+  }
+
+  .stock-ping {
+    opacity: 0;
+  }
+
+  .visual {
+    perspective: 900px;
+  }
+
+  .disc {
+    translate: calc(var(--tilt-x, 0px) * -0.3) calc(var(--tilt-y, 0px) * -0.3);
+    transition: translate 450ms var(--ease-out);
+  }
+
+  .disc::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    background: repeating-linear-gradient(
+      115deg,
+      transparent 0 22px,
+      var(--accent) 22px 23px
+    );
+    opacity: 0.13;
+  }
+
+  .ground-shadow {
+    background: var(--fg);
+    opacity: 0.16;
+    filter: blur(14px);
+    translate: calc(-50% + var(--tilt-x, 0px) * 0.45) calc(var(--tilt-y, 0px) * 0.35);
+    transition: translate 450ms var(--ease-out);
+  }
+
+  .sneaker {
+    translate: calc(-50% + var(--tilt-x, 0px)) calc(-50% + var(--tilt-y, 0px));
+    rotate: var(--tilt-r, -3deg);
+    transition:
+      translate 320ms var(--ease-out),
+      rotate 320ms var(--ease-out);
+  }
+
+  .slots {
+    box-shadow: var(--shadow-card);
+    rotate: 4deg;
+  }
+
+  .slot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .stock {
+    box-shadow: var(--shadow-card);
+  }
+
+  .stock-tick {
+    width: 3px;
+    height: 0.625rem;
+    border-radius: 1px;
+    background: var(--accent);
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-0.55rem);
+    }
+  }
+
+  @keyframes shadow-pulse {
+    0%,
+    100% {
+      transform: scaleX(1);
+      opacity: 0.16;
+    }
+    50% {
+      transform: scaleX(0.86);
+      opacity: 0.1;
+    }
+  }
+
+  @keyframes ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    80%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sneaker {
+      animation: float 6s var(--ease-in-out) infinite;
+    }
+
+    .ground-shadow {
+      animation: shadow-pulse 6s var(--ease-in-out) infinite;
+    }
+
+    .stock-ping {
+      animation: ping 2.2s var(--ease-out) infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .disc,
+    .ground-shadow,
+    .sneaker {
+      transition: none;
+    }
+  }
+</style>

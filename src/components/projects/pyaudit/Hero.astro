@@ -1,0 +1,247 @@
+---
+import { after, before, type FindingCategory } from './reports';
+
+const beforeScore = before.health_score;
+const afterScore = after.health_score;
+const beforeFindings = before.static.issues.length;
+const afterFindings = after.static.issues.length;
+
+const DOT: Record<FindingCategory, string> = {
+  warning: 'bg-warn',
+  convention: 'bg-accent',
+  refactor: 'bg-critical',
+};
+
+// Key lines of cart.py, grouped as removed and added by the refactor.
+const removed = [
+  'import math',
+  'if discount == True:',
+  '    return result * 0.9',
+  'else:',
+  '    return result',
+];
+const added = [
+  '"""Shopping cart totals."""',
+  'subtotal = sum(price for price in prices if price > 0)',
+  'return subtotal * 0.9 if discount else subtotal',
+];
+---
+
+<section
+  data-loop
+  class="hero-card relative isolate overflow-hidden rounded-xl border border-line bg-surface p-5 shadow-card md:p-8"
+  data-spotlight
+  aria-label={`PyAudit report card: health score ${beforeScore} to ${afterScore} after refactoring cart.py`}
+>
+  <div class="grid items-center gap-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10">
+    <div class="flex flex-col items-center text-center">
+      <p class="label">Health score</p>
+      <div class="scorer relative mt-3">
+        <input
+          type="checkbox"
+          id="pyaudit-preview-before"
+          class="sr-only"
+          aria-label={`Health score: show the original ${beforeScore} instead of the refactored ${afterScore}`}
+        />
+        <label
+          for="pyaudit-preview-before"
+          class="scorer-face relative grid size-44 cursor-pointer place-items-center rounded-full md:size-52"
+        >
+          <svg viewBox="0 0 200 200" class="col-start-1 row-start-1 size-full" aria-hidden="true">
+            <circle
+              cx="100"
+              cy="100"
+              r="84"
+              fill="none"
+              stroke-width="10"
+              class="stroke-line"
+              transform="rotate(-90 100 100)"></circle>
+            <circle
+              cx="100"
+              cy="100"
+              r="84"
+              fill="none"
+              stroke-width="10"
+              pathLength="100"
+              class="arc stroke-accent"
+              transform="rotate(-90 100 100)"></circle>
+            <circle
+              cx="100"
+              cy="100"
+              r="84"
+              fill="none"
+              stroke-width="10"
+              pathLength="100"
+              class="gap stroke-line"
+              transform="rotate(-90 100 100)"></circle>
+          </svg>
+          <span class="col-start-1 row-start-1 flex flex-col items-center tabular-nums">
+            <span class="score-to text-4xl font-semibold tracking-tighter">{afterScore}</span>
+            <span class="score-from mt-1 font-mono text-xs">from {beforeScore}</span>
+          </span>
+        </label>
+      </div>
+      <p class="mt-4 flex items-center gap-1.5" aria-hidden="true">
+        <span class="flex items-center gap-1">
+          {
+            before.static.issues.map((issue) => (
+              <span class:list={['size-1.5 rounded-full', DOT[issue.category]]} />
+            ))
+          }
+        </span>
+        <svg viewBox="0 0 16 16" class="mx-0.5 size-3 text-faint" aria-hidden="true" fill="none">
+          <path
+            d="M2.5 8h10m0 0-3-3m3 3-3 3"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <svg viewBox="0 0 16 16" class="size-4 text-ok" aria-hidden="true" fill="none">
+          <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"></circle>
+          <path
+            d="M5.2 8.2 7.2 10.2 10.9 6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </p>
+      <span class="sr-only">
+        {beforeFindings} lint findings before the refactor, {afterFindings} after.
+      </span>
+    </div>
+
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+        <span class="text-muted">cart.py</span>
+        <span class="flex items-center gap-3">
+          <span class="text-critical">− removed</span>
+          <span class="text-ok">+ added</span>
+        </span>
+      </div>
+      <div class="mt-2 overflow-hidden rounded-lg border border-line bg-bg">
+        <div class="overflow-x-auto px-3.5 py-3 font-mono text-xs leading-6">
+          <div class="w-max min-w-full">
+            <del class="block no-underline">
+              <span class="sr-only">Removed lines:</span>
+              {
+                removed.map((line) => (
+                  <span class="flex text-critical">
+                    <span class="w-4 shrink-0 select-none" aria-hidden="true">
+                      −
+                    </span>
+                    <code class="whitespace-pre">{line}</code>
+                  </span>
+                ))
+              }
+            </del>
+            <ins class="added mt-1 block border-t border-line pt-1 no-underline">
+              <span class="sr-only">Added lines:</span>
+              {
+                added.map((line) => (
+                  <span class="flex text-ok">
+                    <span class="w-4 shrink-0 select-none" aria-hidden="true">
+                      +
+                    </span>
+                    <code class="whitespace-pre">{line}</code>
+                  </span>
+                ))
+              }
+            </ins>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      18rem circle at var(--x, 50%) var(--y, 50%),
+      var(--accent-soft),
+      transparent 70%
+    );
+    opacity: 0.75;
+  }
+
+  /* The arc sweeps to 96% of the ring, then closes the last four points. */
+  .arc {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+  }
+
+  /* Covers the last four points so the ring reads 96 while previewing the original. */
+  .gap {
+    stroke-dasharray: 4 96;
+    stroke-dashoffset: -96;
+    opacity: 0;
+  }
+
+  .score-from {
+    color: var(--muted);
+  }
+
+  .score-to {
+    color: var(--accent);
+  }
+
+  .scorer input:focus-visible + .scorer-face {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  /* Hover peeks at the original; clicking or pressing Space pins it. */
+  .scorer:hover .gap,
+  .scorer input:checked + .scorer-face .gap {
+    opacity: 1;
+  }
+
+  .scorer:hover .score-from,
+  .scorer input:checked + .scorer-face .score-from {
+    color: var(--accent);
+  }
+
+  .scorer:hover .score-to,
+  .scorer input:checked + .scorer-face .score-to {
+    color: var(--muted);
+  }
+
+  .hero-card:has(.scorer:hover) .added,
+  .hero-card:has(.scorer input:checked) .added {
+    opacity: 0.35;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arc {
+      animation: gauge 1.9s var(--ease-in-out) 0.15s both;
+    }
+
+    .gap,
+    .score-from,
+    .score-to,
+    .added {
+      transition:
+        opacity 350ms var(--ease-out),
+        color 350ms var(--ease-out);
+    }
+  }
+
+  @keyframes gauge {
+    0% {
+      stroke-dashoffset: 100;
+    }
+    62% {
+      stroke-dashoffset: 4;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

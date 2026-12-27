@@ -1,0 +1,70 @@
+/*
+ * Native cross-document view transitions. No client router: the browser animates
+ * between real page loads. Shared elements ([data-vt]) are named per navigation by the
+ * pageswap/pagereveal handlers in Base.astro.
+ */
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* Header stays put across navigations. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+/* Theme switch reveals the new theme as a circle; the header joins the root snapshot. */
+:root[data-theme-switching] .site-header {
+  view-transition-name: none;
+}
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Page content: old fades out quickly, new rises in. */
+::view-transition-old(root) {
+  animation: 180ms var(--ease-in-out) both vt-fade-out;
+}
+::view-transition-new(root) {
+  animation: 420ms var(--ease-out) 60ms both vt-rise-in;
+}
+
+/* Shared elements (logos, titles, covers) morph with a soft spring. */
+::view-transition-group(*) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Text snapshots keep their aspect ratio while they move and scale. */
+.vt-text {
+  view-transition-class: vt-text;
+}
+
+::view-transition-old(.vt-text),
+::view-transition-new(.vt-text) {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}

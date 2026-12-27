@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.000 --> 00:10.000
+A checkout error arrives late. Can the gateway preserve the failure?
+
+00:10.000 --> 00:20.000
+Checkout, inventory and payment operations share one trace ID.
+Tollgate accepts OTLP over HTTP or gRPC.
+
+00:20.000 --> 00:30.000
+An example policy removes an authorization value, masks an AI prompt and retains the service name.
+
+00:30.000 --> 00:40.000
+With the extra root wait disabled for the test, the child span is discarded when the decision timer expires.
+
+00:40.000 --> 00:50.000
+An error root reverses the cached drop. The root and next span are forwarded. The first child is gone.
+
+00:50.000 --> 01:00.000
+The simulated backend goes offline. When the bounded queue fills, the gateway returns HTTP 429 and asks
+clients to retry in one second.
+
+01:00.000 --> 01:10.000
+After recovery, a request succeeds and the test verifies downstream receipt.
+
+01:10.000 --> 01:20.000
+Five local tests pass, covering redaction, late errors, missing roots, outage recovery and disk spill.
+
+01:20.000 --> 01:30.000
+In a separate reported experiment, the gateway retained 716 error traces and 70 healthy traces.
+At three spans per trace, the destination received 2,358 spans.

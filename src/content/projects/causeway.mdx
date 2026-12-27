@@ -1,0 +1,68 @@
+---
+title: Causeway
+subtitle: A root-cause analyzer for service incidents
+summary: Move through a five-service incident and follow the first latency spike from the database to notifications.
+category: Observability + ML
+accent: red
+order: 4
+social: ../../assets/projects/causeway/social.png
+stack: [Python, FastAPI, OpenTelemetry, React, D3.js]
+highlight: { value: 'db-pool', label: 'ranked as the likely source' }
+metrics:
+  - { value: '5', label: 'Services in the replay', note: 'A database pool and four downstream services' }
+  - { value: '20', label: 'Recorded minute buckets', note: 'Minutes −3 to 16' }
+  - { value: '0.8', label: 'Root-cause score for db-pool', note: 'From the recorded incident analysis' }
+links:
+  source: https://github.com/raorupesh/Causeway
+---
+
+import Callout from '../../components/mdx/Callout.astro';
+import Demo from '../../components/mdx/Demo.astro';
+import IncidentReplay from '../../components/projects/causeway/IncidentReplay.tsx';
+
+## The incident
+
+**Where did the outage start?** Causeway replays a recorded synthetic incident minute by minute as the disruption spreads from a database pool to four downstream services.
+
+## Replay the incident
+
+<Demo title="Incident replay" description="The recording plays as you arrive. Pause it or scrub minute by minute.">
+  <IncidentReplay client:visible />
+</Demo>
+
+## What changed first?
+
+At minute zero, the database pool crossed 1,200 ms at the 99th percentile. Authentication degraded two minutes later. Notifications followed at minute eight. Look at the start of the sequence before deciding where to investigate.
+
+[Read the scoring model ↗](https://github.com/raorupesh/Causeway/blob/main/ARCHITECTURE.md)
+
+## The recorded cascade
+
+Every service holds a healthy baseline, turns degraded, then critical one minute later. The next service follows two minutes after the previous one.
+
+| Service                | First degraded | First critical | Peak p99   | Peak minute |
+| ---------------------- | -------------- | -------------- | ---------- | ----------- |
+| `db-pool`              | 0 min          | +1 min         | 1986.67 ms | +3 min      |
+| `auth-service`         | +2 min         | +3 min         | 1878.10 ms | +7 min      |
+| `payment-service`      | +4 min         | +5 min         | 1889.51 ms | +6 min      |
+| `cart-service`         | +6 min         | +7 min         | 1687.20 ms | +11 min     |
+| `notification-service` | +8 min         | +9 min         | 1799.93 ms | +13 min     |
+
+<details>
+<summary>Reading the replay</summary>
+
+- Each service records 20 minute buckets, from minute −3 to 16: a p99 latency and a health classification.
+- Lines are scaled per service, so shapes compare within a row, not across rows.
+- The root-cause ranking is revealed at minute 8, when the fifth service becomes affected.
+
+</details>
+
+## Why rank a suspect?
+
+The Python pipeline aggregates spans into minute buckets and combines anomaly detection with lagged statistical relationships.
+
+[Design and roadmap ↗](https://github.com/raorupesh/Causeway/blob/main/ENGINEERING.md)
+
+<Callout>
+A shared traffic surge can also move services together. Check the underlying traces before assigning a cause.
+</Callout>

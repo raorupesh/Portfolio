@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "./prose.css";
+@import "./transitions.css";
+@import "./projects.css";
+
+/*
+ * Design tokens. Every colour, size and timing used by the site comes from here.
+ * Tailwind's default palette, type scale, radii and breakpoints are reset, so only
+ * these tokens exist as utilities.
+ */
+
+/* Theme: system by default; [data-theme] pins it. light-dark() follows color-scheme. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light dark;
+
+  /*
+   * Neutrals: cool grey, hue 260. Light mode layers white surfaces on a grey page and separates them with
+   * borders and shadows; dark mode layers progressively lighter greys.
+   */
+  --bg: light-dark(oklch(0.972 0.005 260), oklch(0.16 0.006 260));
+  --surface: light-dark(oklch(1 0 0), oklch(0.195 0.007 260));
+  --raised: light-dark(oklch(0.94 0.007 260), oklch(0.23 0.008 260));
+  --line: light-dark(oklch(0.89 0.008 260), oklch(0.29 0.008 260));
+  --line-strong: light-dark(oklch(0.78 0.014 260), oklch(0.38 0.01 260));
+  --fg: light-dark(oklch(0.2 0.015 260), oklch(0.96 0.004 260));
+  --muted: light-dark(oklch(0.42 0.018 260), oklch(0.74 0.01 260));
+  --faint: light-dark(oklch(0.5 0.016 260), oklch(0.63 0.01 260));
+
+  /* Shadow colours. --shadow-rest lifts resting cards, which dark mode does with surface colour instead. */
+  --shadow-near: light-dark(oklch(0.3 0.04 260 / 0.07), oklch(0 0 0 / 0.04));
+  --shadow-far: light-dark(oklch(0.3 0.04 260 / 0.28), oklch(0 0 0 / 0.18));
+  --shadow-rest: light-dark(oklch(0.3 0.04 260 / 0.07), transparent);
+
+  /* Status: used by demos */
+  --ok: light-dark(oklch(0.5 0.13 155), oklch(0.8 0.15 155));
+  --warn: light-dark(oklch(0.55 0.13 70), oklch(0.83 0.14 80));
+  --critical: light-dark(oklch(0.52 0.19 27), oklch(0.74 0.16 25));
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/*
+ * Accent: one hue per context, picked with [data-accent]. Everything derived from the hue is declared again
+ * wherever the hue changes, because custom properties resolve where they are declared.
+ */
+:root {
+  --accent-h: 262;
+}
+:root,
+[data-accent] {
+  --accent: light-dark(oklch(0.48 0.19 var(--accent-h)), oklch(0.8 0.13 var(--accent-h)));
+  --accent-ink: light-dark(oklch(0.99 0.01 var(--accent-h)), oklch(0.18 0.03 var(--accent-h)));
+  --accent-soft: light-dark(oklch(0.94 0.042 var(--accent-h)), oklch(0.27 0.05 var(--accent-h)));
+
+  /* Primary actions: the accent in light mode, white in dark. */
+  --primary: light-dark(var(--accent), var(--fg));
+  --primary-ink: light-dark(var(--accent-ink), var(--bg));
+
+  /* Text selection stays visible on white, on tinted panels and on accent fills. */
+  --selection: light-dark(oklch(0.82 0.11 var(--accent-h)), var(--accent-soft));
+  /* Small ornaments: section numbers, card art, background dots. */
+  --decor: light-dark(var(--accent), var(--faint));
+  /* Backdrop and dot grid of the project-card art. */
+  --art: light-dark(var(--accent-soft), transparent);
+  --art-dot: light-dark(oklch(0.48 0.19 var(--accent-h) / 0.14), var(--line));
+}
+
+[data-accent="blue"] {
+  --accent-h: 262;
+}
+[data-accent="orange"] {
+  --accent-h: 45;
+}
+[data-accent="green"] {
+  --accent-h: 152;
+}
+[data-accent="red"] {
+  --accent-h: 22;
+}
+[data-accent="amber"] {
+  --accent-h: 75;
+}
+[data-accent="violet"] {
+  --accent-h: 295;
+}
+[data-accent="teal"] {
+  --accent-h: 195;
+}
+[data-accent="pink"] {
+  --accent-h: 350;
+}
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+  --ease-*: initial;
+
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  --container-prose: 42rem;
+  --container-page: 72rem;
+
+  /* Fluid type scale, 360px → 1280px */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lg--line-height: 1.6;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-xl--line-height: 1.4;
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-2xl--line-height: 1.2;
+  --text-3xl: clamp(1.875rem, 1.45rem + 1.9vw, 3rem);
+  --text-3xl--line-height: 1.1;
+  --text-4xl: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+  --text-4xl--line-height: 1;
+  --text-5xl: clamp(3.25rem, 1rem + 9vw, 9.5rem);
+  --text-5xl--line-height: 0.88;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 1px 2px var(--shadow-near), 0 12px 32px -16px var(--shadow-far);
+  --shadow-tile: 0 1px 2px var(--shadow-rest), 0 4px 16px -6px var(--shadow-rest);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-rise: rise 0.8s var(--ease-out) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-decor: var(--decor);
+  --color-art: var(--art);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-critical: var(--critical);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5rem;
+    hanging-punctuation: first last;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* Link whose clickable area covers the nearest positioned ancestor. */
+@utility stretched-link {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+}
+
+/* Scroll-driven reveal. Content is fully visible where unsupported or motion is reduced. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* Staggered entrance for direct children on first paint. */
+@utility stagger {
+  @media (prefers-reduced-motion: no-preference) {
+    & > * {
+      animation: var(--animate-rise);
+    }
+    & > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+    & > :nth-child(3) {
+      animation-delay: 160ms;
+    }
+    & > :nth-child(4) {
+      animation-delay: 240ms;
+    }
+    & > :nth-child(5) {
+      animation-delay: 320ms;
+    }
+    & > :nth-child(n + 6) {
+      animation-delay: 400ms;
+    }
+  }
+}
+
+/*
+ * Looping decoration runs only while on screen. src/scripts/pointer.ts toggles data-playing on
+ * [data-loop] containers.
+ */
+[data-loop]:not([data-playing]),
+[data-loop]:not([data-playing]) *,
+[data-loop]:not([data-playing]) *::before,
+[data-loop]:not([data-playing]) *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: a global pause must beat every component's animation shorthand. */
+  animation-play-state: paused !important;
+}

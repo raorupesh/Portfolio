@@ -1,0 +1,139 @@
+---
+/**
+ * A dot grid that bends away from the cursor and lights up in the accent colour.
+ * Drawn once when idle; animates only while the pointer moves or the field settles.
+ */
+---
+
+<canvas class="dot-field pointer-events-none absolute inset-0 -z-10 size-full" aria-hidden="true"></canvas>
+<span class="dot-field-resting sr-only" aria-hidden="true"></span>
+<span class="dot-field-ink sr-only text-decor" aria-hidden="true"></span>
+<span class="dot-field-accent sr-only text-accent" aria-hidden="true"></span>
+
+<style>
+  .dot-field {
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 75%);
+  }
+  .dot-field-resting {
+    color: light-dark(
+      color-mix(in oklab, var(--decor) 37%, transparent),
+      color-mix(in oklab, var(--decor) 32%, transparent)
+    );
+  }
+</style>
+
+<script>
+  const GAP = 24;
+  const RADIUS = 160;
+  const PUSH = 18;
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.dot-field');
+  const resting = document.querySelector<HTMLElement>('.dot-field-resting');
+  const ink = document.querySelector<HTMLElement>('.dot-field-ink');
+  const accent = document.querySelector<HTMLElement>('.dot-field-accent');
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && resting && ink && accent && ctx) {
+    const host = canvas.parentElement as HTMLElement;
+    const interactive =
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let width = 0;
+    let height = 0;
+    let colors = { resting: '', ink: '', accent: '' };
+    const pointer = { x: -9999, y: -9999, active: false };
+    let strength = 0;
+    let frame = 0;
+
+    const readColors = () => {
+      colors = {
+        resting: getComputedStyle(resting).color,
+        ink: getComputedStyle(ink).color,
+        accent: getComputedStyle(accent).color,
+      };
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio, 2);
+      width = host.clientWidth;
+      height = host.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    // Resting dots share one path and one fill; only the few dots near the cursor are drawn one by one.
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const offset = (GAP / 2) | 0;
+      const near: { x: number; y: number; t: number }[] = [];
+      ctx.beginPath();
+      for (let y = offset; y < height; y += GAP) {
+        for (let x = offset; x < width; x += GAP) {
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const distance = strength > 0 ? Math.hypot(dx, dy) : RADIUS;
+          const t = distance < RADIUS ? (1 - distance / RADIUS) ** 2 * strength : 0;
+          if (t > 0) {
+            near.push({ x: x + (dx / (distance || 1)) * PUSH * t, y: y + (dy / (distance || 1)) * PUSH * t, t });
+            continue;
+          }
+          ctx.moveTo(x + 1.1, y);
+          ctx.arc(x, y, 1.1, 0, Math.PI * 2);
+        }
+      }
+      ctx.fillStyle = colors.resting;
+      ctx.fill();
+      for (const dot of near) {
+        ctx.globalAlpha = 0.4 + dot.t * 0.6;
+        ctx.fillStyle = dot.t > 0.05 ? colors.accent : colors.ink;
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, 1.1 + dot.t * 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const tick = () => {
+      const target = pointer.active ? 1 : 0;
+      strength += (target - strength) * 0.12;
+      draw();
+      frame = Math.abs(target - strength) > 0.01 ? requestAnimationFrame(tick) : 0;
+    };
+
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    readColors();
+    resize();
+    draw();
+
+    new ResizeObserver(() => {
+      resize();
+      draw();
+    }).observe(host);
+
+    const redrawColors = () => {
+      readColors();
+      draw();
+    };
+    new MutationObserver(redrawColors).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawColors);
+
+    if (interactive) {
+      host.addEventListener('pointermove', (event) => {
+        const rect = host.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.active = true;
+        wake();
+      });
+      host.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        wake();
+      });
+    }
+  }
+</script>

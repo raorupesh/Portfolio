@@ -1,0 +1,151 @@
+.toolbar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+}
+
+.toggle {
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 220ms var(--ease-out),
+    color 220ms var(--ease-out);
+}
+
+.toggle:hover {
+  color: var(--fg);
+  background: var(--raised);
+}
+
+.toggle[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.description {
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.rows {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.row {
+  min-width: 0;
+}
+
+.row + .row {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.label {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.65rem;
+  overflow: visible;
+}
+
+.series {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--faint);
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--fg);
+}
+
+.valueBefore {
+  fill: var(--muted);
+}
+
+.valueAfter {
+  font-weight: 600;
+}
+
+.bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.barBefore {
+  fill: var(--line-strong);
+}
+
+.barAfter {
+  fill: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: grow 650ms var(--ease-out) both;
+  }
+
+  .barAfter {
+    animation-delay: 90ms;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
+  }
+}

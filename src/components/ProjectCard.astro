@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import Icon from './Icon.astro';
+import ProjectMark from './ProjectMark.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Position in the work grid, shown as 01, 02, … */
+  index: number;
+  large?: boolean;
+}
+
+const { project, index, large = false } = Astro.props;
+const { id } = project;
+const { title, subtitle, category, accent, highlight } = project.data;
+
+// Every project ships a card glyph at src/components/glyphs/<id>.astro.
+const glyphs = import.meta.glob<{ default: AstroComponentFactory }>('/src/components/glyphs/*.astro', { eager: true });
+const glyph = glyphs[`/src/components/glyphs/${id}.astro`];
+if (!glyph) throw new Error(`Missing src/components/glyphs/${id}.astro`);
+const Glyph = glyph.default;
+---
+
+<article
+  data-accent={accent}
+  data-loop
+  data-spotlight
+  class:list={[
+    'card group relative isolate flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-tile transition-[border-color,translate,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-card',
+    large && 'md:col-span-2',
+  ]}
+>
+  <div class="stage relative h-52 border-b border-line bg-art text-decor md:h-60">
+    <Glyph />
+    <span class="absolute top-4 left-5 font-mono text-xs text-decor tabular-nums" aria-hidden="true">
+      {String(index).padStart(2, '0')}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-5 md:p-6">
+    <div class="flex items-center gap-3.5">
+      <span data-vt="logo" data-vt-id={id} class="block">
+        <ProjectMark id={id} class="size-11 rounded-md" />
+      </span>
+      <div class="min-w-0">
+        <h3 class="text-xl leading-tight font-semibold">
+          <a href={`/projects/${id}/`} class="stretched-link rounded-sm">
+            <span data-vt="title" data-vt-id={id} class="vt-text inline-block">{title}</span>
+          </a>
+        </h3>
+        <p class="mt-0.5 text-xs text-faint">{category}</p>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-pretty text-muted">{subtitle}</p>
+
+    <div class="mt-auto flex items-end justify-between gap-4 pt-6">
+      <p class="flex min-w-0 flex-col">
+        <span class="text-2xl leading-none font-semibold tracking-tight whitespace-nowrap text-accent tabular-nums">
+          {highlight.value}
+        </span>
+        <span class="mt-2 truncate text-xs text-faint">{highlight.label}</span>
+      </p>
+      <span
+        class="grid size-9 shrink-0 place-items-center rounded-full border border-line text-muted transition-all duration-500 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"
+        aria-hidden="true"
+      >
+        <Icon name="arrow-right" size={16} class="transition-transform duration-500 ease-out group-hover:-rotate-45" />
+      </span>
+    </div>
+  </div>
+</article>
+
+<style>
+  /* Cursor-following spotlight; --x/--y come from src/scripts/pointer.ts. */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(24rem circle at var(--x, 50%) var(--y, 0%), var(--accent-soft), transparent 70%);
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out);
+  }
+  .card:hover::before,
+  .card:focus-within::before {
+    opacity: 1;
+  }
+  .stage {
+    background-image: radial-gradient(var(--art-dot) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+</style>

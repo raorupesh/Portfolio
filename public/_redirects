@@ -1,0 +1,6 @@
+# Case studies moved under /projects/.
+/tollgate/* /projects/tollgate/ 301
+/dropline/* /projects/dropline/ 301
+/causeway/* /projects/causeway/ 301
+/codescope/* /projects/codescope/ 301
+/pyaudit/* /projects/pyaudit/ 301

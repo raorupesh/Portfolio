@@ -1,0 +1,55 @@
+/* Ties each service row to its node in the compact graph on hover (fine pointers only). */
+.pill {
+  transition:
+    opacity 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+
+.pill > span {
+  transition: background-color 200ms var(--ease-out);
+}
+
+.rowName {
+  transition: color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .board:has(.row:hover) .pill,
+  .board:has(.pill:hover) .pill {
+    opacity: 0.4;
+  }
+
+  .board:has(.row[data-service="db-pool"]:hover) .pill[data-service="db-pool"],
+  .board:has(.pill[data-service="db-pool"]:hover) .pill[data-service="db-pool"],
+  .board:has(.row[data-service="auth-service"]:hover) .pill[data-service="auth-service"],
+  .board:has(.pill[data-service="auth-service"]:hover) .pill[data-service="auth-service"],
+  .board:has(.row[data-service="payment-service"]:hover) .pill[data-service="payment-service"],
+  .board:has(.pill[data-service="payment-service"]:hover) .pill[data-service="payment-service"],
+  .board:has(.row[data-service="cart-service"]:hover) .pill[data-service="cart-service"],
+  .board:has(.pill[data-service="cart-service"]:hover) .pill[data-service="cart-service"],
+  .board:has(.row[data-service="notification-service"]:hover) .pill[data-service="notification-service"],
+  .board:has(.pill[data-service="notification-service"]:hover) .pill[data-service="notification-service"] {
+    opacity: 1;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .board:has(.pill[data-service="db-pool"]:hover) .row[data-service="db-pool"] .rowName,
+  .board:has(.pill[data-service="auth-service"]:hover) .row[data-service="auth-service"] .rowName,
+  .board:has(.pill[data-service="payment-service"]:hover) .row[data-service="payment-service"] .rowName,
+  .board:has(.pill[data-service="cart-service"]:hover) .row[data-service="cart-service"] .rowName,
+  .board:has(.pill[data-service="notification-service"]:hover)
+    .row[data-service="notification-service"]
+    .rowName {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .pill > span,
+  .rowName {
+    transition: none;
+  }
+}

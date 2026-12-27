@@ -1,0 +1,103 @@
+---
+title: Dropline
+subtitle: A flash-sale checkout that recovers from a lost confirmation
+summary: See a checkout recover after a lost confirmation. A .NET flash-sale project with a Redis queue, PostgreSQL holds and owner-controlled agent spending.
+category: Distributed systems
+accent: orange
+order: 2
+social: ../../assets/projects/dropline/social.png
+stack: [C#, .NET 10, ASP.NET Core, PostgreSQL, Redis, OpenTelemetry]
+highlight: { value: '0', label: 'duplicate charges after 50 checkout retries' }
+metrics:
+  - { value: '20/20', label: 'SQL race rounds passed', note: '1,000 requests for 10 units each' }
+  - { value: '0', label: 'Additional simulated captures', note: 'After 50 checkout retries' }
+  - { value: '59', label: 'Integration tests passed', note: 'Including 16 agent security cases' }
+links:
+  source: https://github.com/raorupesh/Dropline
+  writeup: /projects/dropline/Dropline-Case-Study.pdf
+  license: /projects/dropline/LICENSE.txt
+---
+
+import poster from '../../assets/projects/dropline/poster.png';
+import Architecture from '../../components/projects/dropline/Architecture.astro';
+import CheckoutFlow from '../../components/projects/dropline/CheckoutFlow.astro';
+import RaceVisualizer from '../../components/projects/dropline/RaceVisualizer.tsx';
+import Callout from '../../components/mdx/Callout.astro';
+import Demo from '../../components/mdx/Demo.astro';
+import Video from '../../components/mdx/Video.astro';
+
+## The problem
+
+I built a flash-sale checkout to test what happens when shoppers race for the last pair and a successful order loses its confirmation.
+
+## Walkthrough
+
+### Did my order go through?
+
+Watch the test browser discard an accepted checkout response and retry with the original request key.
+
+<Video
+  src="/projects/dropline/demo.mp4"
+  captions="/projects/dropline/demo.vtt"
+  poster={poster}
+  label="Dropline demonstration with on-screen explanations"
+  duration="1:30"
+/>
+
+<details>
+<summary>Read the transcript</summary>
+
+| Time | Chapter | On-screen text |
+| ---- | ------- | -------------- |
+| 0:00 | Flash sale / Local demo | Ten pairs. One retry. — What if checkout succeeds but the confirmation never arrives? |
+| 0:07 | 01 / Storefront | Pick a release — Ridge Runner is live. A synthetic shopper signs in to compete for one of ten pairs. |
+| 0:15 | 02 / Admission | Join the queue — Redis tracks the waiting room. Joining gives this shopper a place in line. |
+| 0:23 | 03 / Reservation | Take a turn — Admission opens a short window to reserve a single pair. |
+| 0:30 | 04 / Checkout | Hold for two minutes — PostgreSQL records the hold. The shopper can cancel or simulate checkout for $120. |
+| 0:37 | 05 / Failure test | Lose the reply — The API accepted the order. The browser test drops that response, then retries with the same request key. |
+| 0:44 | 06 / Recovery | One order — The API returns the accepted order. The worker completes fulfillment. No money changes hands. |
+| 0:51 | 07 / System design | The order survives — PostgreSQL keeps the order and pending work together. A worker picks up unfinished work after a restart. The four stages shown are Redis admission, API validation, a PostgreSQL transaction and worker fulfillment. |
+| 1:02 | 08 / Delegation | The owner sets limits — A local model suggests a search term. The API checks the signed permission and spending limit before a delegated purchase. |
+| 1:12 | 09 / Local results | Replay the request — A separate replay test sent 50 retries against 10 orders. The totals stayed at 10 orders, 10 simulated captures and 10 fulfillments. |
+| 1:22 | 10 / Verification | Test the limits — All 20 SQL race rounds passed with 1,000 requests for 10 units each. The integration suite passed all 59 tests, including 16 security cases. |
+
+</details>
+
+## Shopper flow
+
+<Demo title="One pair, one order" description="Select a step to see the shopper’s screen during the test.">
+  <CheckoutFlow />
+</Demo>
+
+## Architecture
+
+Where the decisions happen.
+
+<Architecture />
+
+## Race and retries
+
+<Demo title="1,000 requests, 10 units" description="Watch 1,000 requests rush the drop: ten slots fill and the rest bounce off as rejected.">
+  <RaceVisualizer client:visible />
+</Demo>
+
+<details>
+<summary>Replay test and verification</summary>
+
+A separate replay test sent 50 retries against 10 orders. The totals stayed at 10 orders, 10 simulated captures and 10 fulfillments — 0 additional simulated captures after 50 checkout retries.
+
+The integration suite passed all 59 tests, including 16 agent security cases.
+
+</details>
+
+## Agent spending
+
+### Can an agent spend on my behalf?
+
+Only within the owner’s signed permission. The server checks the budget, approval threshold and revocation status. A local Ollama model helps with search and matched 28 of 35 synthetic prompts in the latest CPU evaluation. It cannot authorize a purchase.
+
+<Callout title="Local demo · Simulated payments">
+
+No money changes hands.
+
+</Callout>

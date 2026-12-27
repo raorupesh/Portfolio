@@ -1,0 +1,128 @@
+<figure class="ledger">
+  <figcaption class="sr-only">What reached the second gateway in the end-to-end test</figcaption>
+
+  <div class="row">
+    <span class="label">Traces generated</span>
+    <svg class="track" viewBox="0 0 240 8" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="240" height="8" rx="4" class="fill-line"></rect>
+      <rect class="bar fill-accent" x="0" y="0" width="117" height="8" rx="4"></rect>
+      <rect class="bar fill-line-strong" x="123" y="0" width="117" height="8" rx="4"></rect>
+    </svg>
+    <span class="value">1,432</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Error traces retained</span>
+    <svg class="track" viewBox="0 0 240 8" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="240" height="8" rx="4" class="fill-line"></rect>
+      <rect class="bar fill-accent" x="0" y="0" width="240" height="8" rx="4"></rect>
+    </svg>
+    <span class="value">716 / 716</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Healthy traces retained</span>
+    <svg class="track" viewBox="0 0 240 8" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="240" height="8" rx="4" class="fill-line"></rect>
+      <rect class="bar fill-accent" x="0" y="0" width="23.5" height="8" rx="4"></rect>
+    </svg>
+    <span class="value">70 / 716</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Spans exported → received</span>
+    <svg class="track" viewBox="0 0 240 8" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="240" height="8" rx="4" class="fill-line"></rect>
+      <rect class="bar fill-ok" x="0" y="0" width="240" height="8" rx="4"></rect>
+    </svg>
+    <span class="value">2,358 → 2,358</span>
+  </div>
+</figure>
+
+<style>
+  .ledger {
+    margin: 2.25rem 0;
+    padding: 0 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+    align-items: baseline;
+    padding-block: 1rem;
+  }
+
+  .row + .row {
+    border-top: 1px solid var(--line);
+  }
+
+  .track {
+    order: 3;
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    height: 8px;
+  }
+
+  .value {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .bar {
+    transform-box: fill-box;
+    transform-origin: left center;
+  }
+
+  @media (min-width: 48rem) {
+    .ledger {
+      padding: 0 1.5rem;
+    }
+
+    .row {
+      grid-template-columns: 12rem 1fr auto;
+      align-items: center;
+    }
+
+    .track {
+      order: 0;
+      grid-column: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      animation: grow 800ms var(--ease-out) both;
+    }
+
+    .row:nth-of-type(2) .bar {
+      animation-delay: 80ms;
+    }
+
+    .row:nth-of-type(3) .bar {
+      animation-delay: 160ms;
+    }
+
+    .row:nth-of-type(4) .bar {
+      animation-delay: 240ms;
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>

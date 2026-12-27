@@ -1,0 +1,134 @@
+.flow {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.screens {
+  display: grid;
+  align-items: start;
+  width: 100%;
+  max-width: 20rem;
+  margin: 0 auto;
+}
+
+.screens > astro-slot {
+  display: grid;
+  grid-area: 1 / 1;
+  align-items: start;
+}
+
+.screen {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.4rem) scale(0.985);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    visibility 0s linear 300ms;
+}
+
+.flow[data-active="join"] .screen[data-step="join"],
+.flow[data-active="hold"] .screen[data-step="hold"],
+.flow[data-active="retry"] .screen[data-step="retry"],
+.flow[data-active="done"] .screen[data-step="done"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    visibility 0s;
+}
+
+.panel {
+  min-width: 0;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.stepButton {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.stepButton:hover {
+  border-color: var(--line-strong);
+  color: var(--fg);
+}
+
+.stepButton[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.texts {
+  display: grid;
+  margin-top: 1.25rem;
+}
+
+.text {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--fg);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.text[data-current="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 300ms var(--ease-out);
+}
+
+@media (min-width: 48rem) {
+  .flow {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .screens {
+    max-width: none;
+  }
+
+  .texts {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .text[data-current="true"],
+  .flow[data-active="join"] .screen[data-step="join"],
+  .flow[data-active="hold"] .screen[data-step="hold"],
+  .flow[data-active="retry"] .screen[data-step="retry"],
+  .flow[data-active="done"] .screen[data-step="done"] {
+    transform: none;
+    transition: none;
+  }
+}

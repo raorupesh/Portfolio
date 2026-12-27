@@ -1,0 +1,59 @@
+---
+/**
+ * A project's mark: a monoline icon on a soft tile. Case studies use their accent; smaller repos
+ * stay neutral. Icons are drawn on a 24-unit grid with a shared stroke so the set reads as one family.
+ */
+interface Props {
+  id: string;
+  tone?: 'accent' | 'neutral';
+  class?: string;
+}
+
+const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+
+const marks: Record<string, readonly string[]> = {
+  // Stacked gateway layers.
+  tollgate: ['M12 3 3 7.5 12 12l9-4.5L12 3Z', 'm3 12 9 4.5 9-4.5', 'm3 16.5 9 4.5 9-4.5'],
+  // A shopping bag with a flash-sale bolt.
+  dropline: ['M5.5 8.5h13l-1 11.5h-11l-1-11.5Z', 'M9 8.5V7a3 3 0 0 1 6 0v1.5', 'm12.5 11.5-2 3h3l-2 3'],
+  // A lens over code.
+  codescope: [circle(11, 11, 6.5), 'm16 16 4.5 4.5', 'M9.5 9 8 11l1.5 2', 'M12.5 9 14 11l-1.5 2'],
+  // Services converging on a root cause.
+  causeway: [circle(6, 6, 2), circle(18, 6, 2), circle(12, 18, 2.5), 'M8 6h8', 'm7 7.8 4 8', 'm17 7.8-4 8'],
+  // A score gauge with a check.
+  pyaudit: ['M4 16a8 8 0 1 1 16 0', 'm9 14 2 2 4-4'],
+  // Code being reshaped.
+  remorph: ['m8 8-4 4 4 4', 'm16 8 4 4-4 4', 'm13.5 5-3 14'],
+  // A writing pen.
+  mean: ['M14.5 4.5 19.5 9.5 9 20H4v-5L14.5 4.5Z', 'm12.5 6.5 5 5'],
+  // A journal with a mood line.
+  echojournal: ['M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3v-12Z', 'M5 16.5a3 3 0 0 1 3-3h11', 'M8.5 9h1.5l1-2 2 4 1-2h1.5'],
+  // A shield with a keyhole.
+  secureonboard: ['M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-2.5Z', circle(12, 10, 1.5), 'M12 11.5V14'],
+};
+
+const { id, tone = 'accent', class: className } = Astro.props;
+const paths = marks[id];
+if (!paths) throw new Error(`No mark for "${id}" in src/components/ProjectMark.astro`);
+---
+
+<span
+  class:list={[
+    'grid shrink-0 place-items-center ring-1 ring-inset',
+    tone === 'accent' ? 'bg-accent-soft text-accent ring-accent/20' : 'bg-raised text-muted ring-line',
+    className,
+  ]}
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    class="size-[55%]"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {paths.map((d) => <path d={d} />)}
+  </svg>
+</span>

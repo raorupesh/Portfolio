@@ -1,0 +1,27 @@
+- id: remorph
+  order: 1
+  title: Remorph
+  summary: Gemini-powered refactoring with a line-by-line diff, across nine languages.
+  stack: [Node.js, Express, Gemini API]
+  url: https://github.com/raorupesh/Remorph
+
+- id: mean
+  order: 2
+  title: Mean
+  summary: A blogging platform with auth, scheduling, image uploads, bookmarks and documented API routes.
+  stack: [Next.js, PostgreSQL, Drizzle]
+  url: https://github.com/raorupesh/Mean_Blogging_Platform
+
+- id: echojournal
+  order: 3
+  title: EchoJournal
+  summary: A journaling app for logging moods, tracking patterns and reflecting over time.
+  stack: [Angular, Node.js, MongoDB]
+  url: https://github.com/raorupesh/EchoJournal-Mood-Booster
+
+- id: secureonboard
+  order: 4
+  title: SecureOnboard
+  summary: An access-control lab that shows why the server, not the client, must verify ownership.
+  stack: [Node.js, Express, JWT]
+  url: https://github.com/raorupesh/SecureOnboard

@@ -1,0 +1,149 @@
+---
+const stages = [
+  {
+    number: '01',
+    kicker: 'Admission',
+    title: 'Redis + ASP.NET Core',
+    body: 'Queue admission lets a shopper try to reserve a pair. If Redis goes offline, new reservations pause while existing holds can still check out.',
+  },
+  {
+    number: '02',
+    kicker: 'Inventory',
+    title: 'PostgreSQL',
+    body: 'A transaction protects inventory when shoppers compete. A timed hold releases stock on expiry. The checkout key lets the server recognize a repeated request.',
+  },
+  {
+    number: '03',
+    kicker: 'Fulfillment',
+    title: 'Worker + OpenTelemetry',
+    body: 'PostgreSQL keeps the order and pending work together. A worker reads pending work from PostgreSQL after a restart. Traces connect the original checkout to settlement and fulfillment.',
+  },
+];
+---
+
+<ol class="arch">
+  {
+    stages.map((stage) => (
+      <li class="arch-row" data-spotlight>
+        <div>
+          <p class="arch-kicker">
+            <span class="arch-num">{stage.number}</span> / {stage.kicker}
+          </p>
+          <h3 class="arch-title">{stage.title}</h3>
+        </div>
+        <p class="arch-body">{stage.body}</p>
+      </li>
+    ))
+  }
+</ol>
+<p class="arch-flow">
+  <span>Redis admission</span>
+  <span class="arch-arrow" aria-hidden="true">→</span>
+  <span>API validation</span>
+  <span class="arch-arrow" aria-hidden="true">→</span>
+  <span>PostgreSQL transaction</span>
+  <span class="arch-arrow" aria-hidden="true">→</span>
+  <span>worker fulfillment</span>
+</p>
+
+<style>
+  .arch {
+    max-width: none;
+    margin: 1.75rem 0 0.9rem;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .arch-row {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 0.45rem 1.75rem;
+    margin: 0;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .arch-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      14rem circle at var(--x, 50%) var(--y, 50%),
+      var(--accent-soft),
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 350ms var(--ease-out);
+  }
+
+  .arch-kicker {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .arch-num {
+    color: var(--accent);
+  }
+
+  .arch-title {
+    margin-top: 0.35rem;
+    font-size: var(--text-lg);
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+
+  .arch-body {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .arch-flow {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.65rem;
+    margin: 0 0 2rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .arch-arrow {
+    color: var(--accent);
+  }
+
+  @media (hover: hover) {
+    .arch-row:hover::before {
+      opacity: 1;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .arch-row {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch-row::before {
+      transition: none;
+    }
+  }
+</style>

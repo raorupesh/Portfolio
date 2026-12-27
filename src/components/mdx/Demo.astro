@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<section class="demo relative isolate my-14 rounded-xl border border-line bg-surface shadow-card" aria-label={title}>
+  <header class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 md:px-6">
+    <div>
+      <p class="label flex items-center gap-2 text-accent">
+        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span> Interactive
+      </p>
+      <h2 class="mt-1 text-lg font-semibold text-fg">{title}</h2>
+      <p class="text-sm text-muted">{description}</p>
+    </div>
+    <slot name="actions" />
+  </header>
+  <div class="p-5 md:p-6">
+    <slot />
+    <noscript><p class="text-sm text-muted">This demo needs JavaScript. The write-up below covers the same results.</p></noscript>
+  </div>
+</section>

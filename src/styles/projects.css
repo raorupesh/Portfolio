@@ -1,0 +1,19 @@
+/*
+ * Case-study colour. One project, one hue: every value derives from the page's --accent-h, so a new project
+ * only picks its accent. The light theme tints demo headers and hero panels with that hue; dark mode stays neutral, so the dark half
+ * of each token is transparent or the shared value. Other hues appear only as status colours (--ok, --warn,
+ * --critical).
+ */
+[data-project] {
+  --demo-head: light-dark(oklch(0.95 0.035 var(--accent-h)), transparent);
+  --hero-edge: light-dark(oklch(0.91 0.06 var(--accent-h)), transparent);
+  --hero-mid: light-dark(oklch(0.965 0.022 var(--accent-h)), transparent);
+  --hero-dot: light-dark(oklch(1 0 0 / 0.75), var(--line));
+  --hero-glow: light-dark(oklch(1 0 0 / 0.8), var(--accent-soft));
+  --hero-disc: light-dark(oklch(0.87 0.09 var(--accent-h)), var(--accent-soft));
+
+  & .demo > header {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: linear-gradient(100deg, var(--demo-head), transparent);
+  }
+}

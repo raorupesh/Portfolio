@@ -1,0 +1,146 @@
+{
+  "root": "db-pool",
+  "score": 0.8,
+  "services": {
+    "db-pool": {
+      "health": [
+        "healthy",
+        "healthy",
+        "healthy",
+        "degraded",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical"
+      ],
+      "latency_p99": [
+        72.28, 8.95, 99.48, 1255.03, 1384.46, 1275.53, 1986.67, 1498.22, 1522.32, 1698.74, 1340.44, 1872.69,
+        1493.64, 1411.18, 1178.39, 1464.16, 1168.87, 1466.11, 1509.05, 1163.27
+      ]
+    },
+    "auth-service": {
+      "health": [
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "degraded",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical"
+      ],
+      "latency_p99": [
+        111.39, 131.87, 208.2, 101.3, 64.55, 1174.97, 1228.7, 1679.63, 1437.17, 1421.38, 1878.1, 1300.26,
+        1610.64, 1514.08, 1681.17, 1297.4, 1621.9, 1441.27, 1216.94, 1387.12
+      ]
+    },
+    "payment-service": {
+      "health": [
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "degraded",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical"
+      ],
+      "latency_p99": [
+        14.49, 9.99, 30.38, 11.09, 14.88, 10.04, 48.13, 1232.68, 1362.26, 1889.51, 1517.03, 1434.54, 1594.55,
+        1360.28, 1513.27, 1470.24, 1489.23, 977.03, 1178.69, 1352.71
+      ]
+    },
+    "cart-service": {
+      "health": [
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "degraded",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical"
+      ],
+      "latency_p99": [
+        35.91, 89.95, 44.58, 8.22, 10.02, 10.32, 38.07, 76.02, 38.57, 1410.91, 1298.6, 1280.36, 1339.07,
+        1215.54, 1687.2, 1453.51, 1388.43, 1309.09, 1155.96, 1464.12
+      ]
+    },
+    "notification-service": {
+      "health": [
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "healthy",
+        "degraded",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical",
+        "critical"
+      ],
+      "latency_p99": [
+        68.71, 28.49, 95.75, 130.41, 211.4, 156.02, 155.77, 278.65, 294.02, 179.29, 110.34, 1121.32, 1266.31,
+        1354.27, 1577.9, 1639.9, 1799.93, 1489.24, 1340.62, 1503.02
+      ]
+    }
+  }
+}
