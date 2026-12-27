@@ -63,11 +63,19 @@ The code is released under the [MIT License](LICENSE). This covers the code only
 
 ## Dropline showcase
 
-Vite copies [the showcase](public/dropline/) to `dist/dropline/`. The Projects card links to `/dropline/`. The demo uses local assets and does not connect to a checkout service. The original Dropline materials in this directory are separately covered by the [Dropline copyright notice](public/dropline/LICENSE.txt) and are excluded from the portfolio’s MIT license.
+Vite copies [the showcase](public/dropline/) to `dist/dropline/`. The Projects card links to `/dropline/`. The demo uses local assets and does not connect to a checkout service. See the [Dropline MIT license](public/dropline/LICENSE.txt) for original project contributions.
 
 ## Tollgate showcase
 
 The Projects card opens [Tollgate](https://rupeshwar.com/tollgate/). Vite copies the interactive case study, demo and benchmark charts from `public/tollgate/` into the published site. The local assets come from [Tollgate](https://github.com/raorupesh/tollgate/tree/main/portfolio).
+
+## Interactive case studies
+
+* [Causeway](public/causeway/): The incident clock reads 20 recorded minute buckets from a seeded Causeway run. The full incident score appears after the cascade reaches all five services.
+* [PyAudit](public/pyaudit/): Compare the saved JSON metrics and Python fixtures. Coverage was skipped and there was no dependency manifest.
+* [CodeScope](public/codescope/): The browser indexes a pinned snapshot of C++ files. Source links refer to the stored revision. See the [CodeScope license](public/codescope/LICENSE.txt).
+
+The three demos share [local scripts and styles](public/showcase/). Serve the production build over HTTP so the browser can load each sample file. Test keyboard controls, narrow screens and the empty search state after edits.
 
 ## Project guide
 

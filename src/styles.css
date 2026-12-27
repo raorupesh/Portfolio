@@ -904,9 +904,9 @@ section.is-visible {
   flex: none;
 }
 
-.project-arrow {
-  font-size: 16px;
-  color: var(--text-faint);
+.project-card-top img {
+  border-radius: 10px;
+  object-fit: contain;
 }
 
 .project-card h3 {

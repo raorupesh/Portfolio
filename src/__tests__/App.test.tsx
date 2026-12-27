@@ -63,10 +63,10 @@ it('renders project cards', async () => {
   })
 })
 
-it('links both case studies to local showcases in the same tab', async () => {
+it('links five case studies to local showcases in the same tab', async () => {
   render(<App />)
   const links = await screen.findAllByRole('link', { name: /view demo and case study/i })
-  for (const name of ['Tollgate', 'Dropline']) {
+  for (const name of ['Tollgate', 'Dropline', 'CodeScope', 'Causeway', 'PyAudit']) {
     const link = links.find((item) => item.closest('article')?.textContent?.includes(name))
     expect(link).toHaveAttribute('href', `/${name.toLowerCase()}/`)
     expect(link).not.toHaveAttribute('target')

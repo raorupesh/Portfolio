@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PyAudit: What changed after the refactor? | Rupeshwar Rao</title>
+    <meta
+      name="description"
+      content="Compare two real audit reports for a shopping cart function. Select a finding to locate it in the source."
+    />
+    <link rel="canonical" href="https://rupeshwar.com/pyaudit/" />
+    <link rel="stylesheet" href="/showcase/demo.css" />
+    <script src="/showcase/demo.js" defer></script>
+    <link rel="icon" href="favicon.png" />
+    <meta property="og:image" content="https://rupeshwar.com/pyaudit/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="pyaudit">
+    <nav>
+      <a href="/#projects">← Rupeshwar Rao</a><a href="https://github.com/raorupesh/PyAudit">View source ↗</a>
+    </nav>
+    <main>
+      <header>
+        <div>
+          <div class="label">Developer tools / Python</div>
+          <h1>PyAudit</h1>
+        </div>
+        <div>
+          <h2>What changed after the refactor?</h2>
+          <p>
+            Compare two real audit reports for a shopping cart function. Select a finding to locate it in the
+            source.
+          </p>
+        </div>
+      </header>
+      <section id="demo" class="panel" aria-label="Interactive demo">
+        <div class="row">
+          <h2>Review a change</h2>
+          <div class="actions">
+            <button id="before" aria-pressed="true">Original</button
+            ><button id="after" aria-pressed="false">Refactored</button>
+          </div>
+        </div>
+        <div class="stats" id="stats" aria-live="polite"></div>
+        <div class="grid">
+          <div>
+            <small>cart.py</small>
+            <pre id="file"></pre>
+          </div>
+          <div>
+            <label for="filter">Lint findings </label
+            ><select id="filter">
+              <option value="">All categories</option>
+              <option>warning</option>
+              <option>convention</option>
+              <option>refactor</option>
+            </select>
+            <div id="findings"></div>
+            <p class="note" id="detail"></p>
+          </div>
+        </div>
+        <p class="note">
+          Captured PyAudit reports · No test coverage run or dependency manifest. Scores reflect the available
+          checks. No code is uploaded.
+        </p>
+        <noscript>Enable JavaScript to explore this demo.</noscript>
+      </section>
+      <section class="study">
+        <small>Engineering case study</small>
+        <div class="grid">
+          <article>
+            <h2>Read beyond the score</h2>
+            <p>
+              The original has five lint findings. The unused import costs one point and the unused import
+              line also contributes to the dead code score. Removing it and simplifying the return path clears
+              the report. Both functions still have a complexity score of four.
+            </p>
+            <a href="https://github.com/raorupesh/PyAudit/blob/main/docs/README.md"
+              >Explore the audit design ↗</a
+            >
+          </article>
+          <article>
+            <h2>What would I test next?</h2>
+            <p>
+              The sample returns 27 for a discounted cart of 10 and 20. Before merging, test an empty cart,
+              negative prices and a cart without a discount. A clean static report cannot establish behavioral
+              equivalence.
+            </p>
+            <a href="https://github.com/raorupesh/PyAudit/blob/main/ENGINEERING.md">Design and roadmap ↗</a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="/#projects">All projects</a>
+      <div><a href="/causeway/">Causeway</a> · <a href="/codescope/">CodeScope</a></div>
+    </footer>
+  </body>
+</html>

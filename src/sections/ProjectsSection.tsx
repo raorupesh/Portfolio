@@ -39,9 +39,7 @@ export function ProjectsSection() {
                 />
                 {project.category}
               </span>
-              <span className="project-arrow" aria-hidden="true">
-                ↗
-              </span>
+              <img src={project.icon} width="42" height="42" loading="lazy" alt="" />
             </div>
             <div>
               <h3>{project.name}</h3>

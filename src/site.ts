@@ -6,18 +6,18 @@ export const site = {
   role: 'Software Engineer',
   location: 'Seattle, WA',
   timeZone: 'America/Los_Angeles',
-  focus: ['React', 'TypeScript', 'UI Engineering', 'LLM Integration', 'Bot Services'],
-  availability: ['Full Stack Engineer', 'AI Engineer', 'Product Engineer'],
-  headline: 'Full-stack engineer who ships production software, not just prototypes.',
+  focus: ['Go', 'C#', 'Python', 'C++20', 'TypeScript'],
+  availability: ['Backend systems', 'Observability', 'Developer tools'],
+  headline: 'I build backend systems and tools for investigating failures.',
   intro:
-    '3+ years across React, Node.js, and Python from customer-facing UI to the backend services behind it. Cut API latency 40% at enterprise scale and shipped 5+ products solo.',
-  aboutTitle: 'Full-stack engineer who ships, not just plans.',
+    'At ZS Associates, I built microservices supporting 500K+ daily transactions and cut API latency by 40%. Explore five demos that show how I approach reliability and developer tooling.',
+  aboutTitle: 'From production APIs to developer tools',
   aboutOne:
-    '3+ years building production software across React, Node.js, and Python from customer-facing interfaces to the backend services behind them.',
+    'At ZS Associates, I worked across API performance, microservices and Azure DevOps pipelines. Automating deployments cut release time by 40%.',
   aboutTwo:
-    'I have shipped 5+ end-to-end products solo, from a Gemini-powered code refactoring tool to a full auth-and-content blogging platform, so I can own a feature from database schema to deployed UI.',
+    'At Seattle University Events, I replaced more than six hours of weekly manual reporting with dashboards built for the teams using them.',
   aboutThree:
-    'Currently looking for a Software Engineer or Full Stack role where I can bring that same ownership to a team that ships fast and cares about quality.',
+    'My current projects explore how to keep a checkout safe under retries, trace a service failure and find the exact line of code that needs attention.',
   email: 'rupesh.inquiries@gmail.com',
   openToWork: true,
   responseTime: 'usually replies within 24h',
@@ -27,13 +27,14 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/raorupeshwar',
   linkedinRecommendations: 'https://www.linkedin.com/in/raorupeshwar/details/recommendations/',
   projectsLabel: 'Selected work.',
-  projectsNote: 'Personal projects I designed and built end to end, from systems tooling to full-stack apps.',
+  projectsNote: 'Try a checkout retry, replay an incident, compare two Python reports or search a C++ source tree. Each demo includes the engineering decisions behind it.',
   certifications: [] as string[],
   projectUrls: {
-    causeway: 'https://github.com/raorupesh/Causeway',
+    pyAudit: '/pyaudit/',
+    causeway: '/causeway/',
     dropline: '/dropline/',
     tollgate: '/tollgate/',
-    codeScope: 'https://github.com/raorupesh/CodeScope',
+    codeScope: '/codescope/',
     remorph: 'https://github.com/raorupesh/Remorph',
     mean: 'https://github.com/raorupesh/Mean_Blogging_Platform',
     echoJournal: 'https://github.com/raorupesh/EchoJournal-Mood-Booster',
@@ -82,18 +83,18 @@ export const site = {
     statusAvailable: 'available for new roles',
     statusBusy: 'heads down, currently building',
     actions: {
-      hireMe: 'Hire me',
+      hireMe: 'Get in touch',
       viewResume: 'View resume',
       bookCall: 'Book a call',
-      viewWork: 'View work',
+      viewWork: 'Explore demos',
     },
   },
 
   sections: {
     about: {
       label: '01 \u00b7 About',
-      heading: 'Practical engineering with clear communication.',
-      note: 'A focused summary of the kind of work I do, the problems I like to solve, and the impact I try to create.',
+      heading: 'Engineering in production.',
+      note: 'How I work across the API, deployment pipeline and user interface.',
       panels: [
         {
           title: 'What I optimize for',
@@ -101,7 +102,7 @@ export const site = {
         },
         {
           title: 'Current focus',
-          text: 'Front-end architecture, product-minded full-stack work, and AI-assisted workflows.',
+          text: 'Tracing distributed requests, recovering from partial failures and improving code search.',
         },
         {
           title: 'Working style',

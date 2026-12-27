@@ -2,6 +2,7 @@ import { site } from './site'
 
 export type Project = {
   name: string
+  icon: string
   category: string
   description: string
   impact: string
@@ -33,7 +34,8 @@ export type Testimonial = {
 
 export const projects: Project[] = [
   {
-    name: 'Tollgate - OpenTelemetry Trace Gateway',
+    icon: '/project-icons/tollgate.png',
+    name: 'Tollgate: OpenTelemetry Trace Gateway',
     category: 'Observability',
     description:
       'A Go gateway that catches late errors, redacts sensitive fields and controls traffic during backend outages. Explore the pipeline, benchmarks and 90-second demo.',
@@ -42,7 +44,8 @@ export const projects: Project[] = [
     href: site.projectUrls.tollgate,
   },
   {
-    name: 'Dropline - Flash Sale Checkout',
+    icon: '/project-icons/dropline.png',
+    name: 'Dropline: Flash Sale Checkout',
     category: 'Distributed Systems',
     description:
       'A waiting room, timed inventory holds and checkout that recovers from lost replies. Includes a 90-second demo and a four-page engineering case study.',
@@ -51,25 +54,38 @@ export const projects: Project[] = [
     href: site.projectUrls.dropline,
   },
   {
-    name: 'CodeScope - Code Search Server',
+    icon: '/project-icons/codescope.png',
+    name: 'CodeScope: Code Search Server',
     category: 'Systems + Search',
     description:
-      'A C++20 code search server with a trigram inverted index, incremental re-indexing, a crash-safe on-disk index and a REST API with a web UI.',
-    impact: 'Searches never block on re-indexing',
+      'Search a snapshot of the C++ server in your browser. See how trigram indexing shrinks the candidate set before literal matching.',
+    impact: 'Try a two-character query to trigger a full scan',
     tags: ['C++20', 'CMake', 'REST API', 'Docker'],
     href: site.projectUrls.codeScope,
   },
   {
-    name: 'Causeway - Root Cause Analyzer',
+    icon: '/project-icons/causeway.png',
+    name: 'Causeway: Root Cause Analyzer',
     category: 'Observability + ML',
     description:
-      'Ingests OpenTelemetry traces, learns a Granger-causality graph between services, and walks it back from an incident to the service that started the cascade.',
-    impact: 'Names the origin, not just everything that turned red',
+      'Replay a recorded synthetic incident minute by minute. Inspect latency and health as the disruption spreads from a database pool to four downstream services.',
+    impact: 'Explore how Causeway ranks a likely source',
     tags: ['Python', 'FastAPI', 'OpenTelemetry', 'React', 'D3.js'],
     href: site.projectUrls.causeway,
   },
   {
-    name: 'Remorph - AI Code Refactoring Tool',
+    icon: '/project-icons/pyaudit.png',
+    name: 'PyAudit: Python Code Quality',
+    category: 'Developer Tools',
+    description:
+      'Compare two audit reports for the same shopping cart function. Select a finding to highlight its source line and see how a refactor changes the score.',
+    impact: 'Five lint findings cleared on the included fixture',
+    tags: ['Python', 'Flask', 'Pylint', 'Radon'],
+    href: site.projectUrls.pyAudit,
+  },
+  {
+    icon: '/project-icons/remorph.png',
+    name: 'Remorph: AI Code Refactoring Tool',
     category: 'AI Tooling + Backend',
     description:
       'Paste or upload code and get a Gemini-powered refactor with a line-by-line diff view for exactly what changed.',
@@ -78,7 +94,8 @@ export const projects: Project[] = [
     href: site.projectUrls.remorph,
   },
   {
-    name: 'Mean - Medium-like Blogging Platform',
+    icon: '/project-icons/mean.png',
+    name: 'Mean: Medium-like Blogging Platform',
     category: 'Full-Stack App',
     description:
       'A blogging platform with auth, scheduling, image uploads, bookmarks, and self-documented API routes.',
@@ -87,20 +104,22 @@ export const projects: Project[] = [
     href: site.projectUrls.mean,
   },
   {
-    name: 'EchoJournal - Mood Tracking SaaS',
+    icon: '/project-icons/echojournal.png',
+    name: 'EchoJournal: Mood Tracking SaaS',
     category: 'SaaS + Mobile-Web',
     description:
       'A journaling app for logging moods, tracking patterns, and reflecting on mental well-being over time.',
-    impact: 'Live production SaaS, built and deployed solo',
+    impact: 'Explore mood history and generated reflections',
     tags: ['Angular', 'Node.js', 'MongoDB', 'Mongoose'],
     href: site.projectUrls.echoJournal,
   },
   {
-    name: 'SecureOnboard - Auth Starter Kit',
+    icon: '/project-icons/secureonboard.png',
+    name: 'SecureOnboard: Access Control Lab',
     category: 'Security + Auth',
     description:
-      'A production-ready authentication boilerplate with JWT, role-based access control, and secure session management.',
-    impact: 'Reusable auth scaffold for rapid prototyping',
+      'A local training project that contrasts access policies for synthetic accounts and demonstrates why a server must verify ownership.',
+    impact: 'Includes a separate protected implementation',
     tags: ['JavaScript', 'JWT', 'Node.js', 'Express.js'],
     href: site.projectUrls.secureOnboard,
   },
@@ -121,7 +140,7 @@ export const experience: Experience[] = [
     ],
   },
   {
-    role: 'Enterprise Application Developer → Application Engineer',
+    role: 'Enterprise Application Developer â†’ Application Engineer',
     company: 'ZS Associates',
     location: 'India',
     period: 'Dec 2021 - Aug 2024',
@@ -173,7 +192,7 @@ export const skillCategories = [
   {
     name: 'Languages',
     icon: 'code',
-    items: ['TypeScript', 'JavaScript', 'Python', 'Dart', 'SQL'],
+    items: ['Go', 'C#', 'Python', 'C++20', 'TypeScript', 'SQL'],
     accent: 'var(--accent)',
   },
   {
@@ -185,13 +204,13 @@ export const skillCategories = [
   {
     name: 'Backend',
     icon: 'server',
-    items: ['Node.js', 'Express.js', 'REST APIs', 'GraphQL'],
+    items: ['ASP.NET Core', 'FastAPI', 'Node.js', 'gRPC', 'OpenTelemetry'],
     accent: 'var(--accent-warm)',
   },
   {
     name: 'Data & Storage',
     icon: 'database',
-    items: ['PostgreSQL', 'MongoDB', 'Firebase', 'Drizzle ORM'],
+    items: ['PostgreSQL', 'Redis', 'SQLite', 'MongoDB', 'Firebase'],
     accent: 'var(--accent-strong)',
   },
   {
@@ -230,8 +249,8 @@ export const testimonials: Testimonial[] = [
 ]
 
 export const stats = [
-  { label: 'Projects shipped in industry', value: '20+' },
-  { label: 'Languages', value: '8+' },
+  { label: 'Daily transactions', value: '500K+' },
+  { label: 'Lower API latency', value: '40%' },
   { label: 'Years active', value: '3+' },
-  { label: 'Response time', value: '<24h' },
+  { label: 'Project demos', value: '5' },
 ]

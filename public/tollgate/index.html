@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tollgate — OpenTelemetry trace gateway | Engineering case study</title>
+<title>Tollgate: OpenTelemetry trace gateway | Engineering case study</title>
 <link rel="canonical" href="https://rupeshwar.com/tollgate/">
 <meta name="description" content="How I built a Go trace gateway that captures late errors, filters sensitive data and handles backend outages. Explore the pipeline, tests and benchmarks.">
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.png"><meta property="og:image" content="https://rupeshwar.com/tollgate/social.png"><meta name="twitter:card" content="summary_large_image"></head>
 <body id="top">
 <header><nav><a class="brand" href="#top"><svg viewBox="0 0 36 36" width="34" height="34" fill="currentColor"><path d="M0 3h36v7H0zm6 11h24v7H6zm6 11h12v7H12z"/></svg>Tollgate</a>
 <div class="links"><a href="#demo">Demo</a><a href="#architecture">Architecture</a><a href="#benchmarks">Benchmarks</a><a href="#lessons">Lessons</a></div>
@@ -56,15 +56,15 @@
 <section id="demo" class="dual"><div><div class="tag">01 &nbsp; / &nbsp; WALKTHROUGH</div><h2>What if the error arrives last?</h2><p>Follow one checkout through the gateway. Then watch the queues fill during a simulated outage and see how I verified recovery.</p><a href="tollgate-demo.mp4" download>Download MP4 ↓</a></div>
 <div><video controls playsinline preload="metadata" width="1280" height="720" poster="tollgate-poster.jpg" aria-label="Silent 90-second walkthrough with on-screen explanations" src="tollgate-demo.mp4"></video><details><summary>Read the video transcript</summary>
 <ol>
-<li>00:00 — A checkout error arrives late. Can the gateway preserve the failure?</li>
-<li>00:10 — Checkout, inventory and payment operations share one trace ID. Tollgate accepts OTLP over HTTP or gRPC.</li>
-<li>00:20 — An example policy removes an authorization value, masks an AI prompt and retains the service name.</li>
-<li>00:30 — With the extra root wait disabled for the test, the child span is discarded when the decision timer expires.</li>
-<li>00:40 — An error root reverses the cached drop. The root and next span are forwarded. The first child is gone.</li>
-<li>00:50 — The simulated backend goes offline. When the bounded queue fills, the gateway returns HTTP 429 and asks clients to retry in one second.</li>
-<li>01:00 — After recovery, a request succeeds and the test verifies downstream receipt.</li>
-<li>01:10 — Five local tests pass, covering redaction, late errors, missing roots, outage recovery and disk spill.</li>
-<li>01:20 — In a separate reported experiment, the gateway retained 716 error traces and 70 healthy traces. At three spans per trace, the destination received 2,358 spans.</li>
+<li>00:00: A checkout error arrives late. Can the gateway preserve the failure?</li>
+<li>00:10: Checkout, inventory and payment operations share one trace ID. Tollgate accepts OTLP over HTTP or gRPC.</li>
+<li>00:20: An example policy removes an authorization value, masks an AI prompt and retains the service name.</li>
+<li>00:30: With the extra root wait disabled for the test, the child span is discarded when the decision timer expires.</li>
+<li>00:40: An error root reverses the cached drop. The root and next span are forwarded. The first child is gone.</li>
+<li>00:50: The simulated backend goes offline. When the bounded queue fills, the gateway returns HTTP 429 and asks clients to retry in one second.</li>
+<li>01:00: After recovery, a request succeeds and the test verifies downstream receipt.</li>
+<li>01:10: Five local tests pass, covering redaction, late errors, missing roots, outage recovery and disk spill.</li>
+<li>01:20: In a separate reported experiment, the gateway retained 716 error traces and 70 healthy traces. At three spans per trace, the destination received 2,358 spans.</li>
 </ol></details></div></section>
 <section class="dual"><div><div class="tag">02 &nbsp; / &nbsp; THE PROBLEM</div><h2>Why I built Tollgate</h2><p class="mono">Independent project<br>Backend & infrastructure engineering</p></div><div><p>What happens when an application generates more telemetry than I can afford to store and analyze?</p><p>I started with a checkout. One request can touch inventory, payments, fraud detection and notifications. Each operation produces a span. The trace ID ties those spans together, but each service sends its data on its own schedule. The span that explains a failure might be the last to arrive.</p><p>I built Tollgate to explore how much diagnostic evidence I could keep while limiting the work each gateway takes on. I also wanted a single place to remove sensitive fields before they reached a tracing backend. That combination forced me to think through concurrency, data retention and recovery together.</p><details><summary>Which requests are worth keeping?</summary><p>Imagine a million traces an hour with a 1% failure rate. That gives me 10,000 failures. If I select 10% of requests at random before I know their outcome, I expect to keep only 1,000 of those failures. The other 9,000 are likely to be missing when an engineer starts investigating.</p><p>I chose tail sampling so the gateway can use the outcome of a request to decide whether to retain it. The cost is time and memory. I have to hold spans while I wait, and I need a way to decide when I have waited long enough.</p></details></div></section>
 <section id="architecture"><div class="tag">03 &nbsp; / &nbsp; INTERACTIVE ARCHITECTURE</div><h2>Follow a trace through the gateway</h2>
