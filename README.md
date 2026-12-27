@@ -1,3 +1,5 @@
+![Rupeshwar Rao — Backend & Full-Stack Engineer project preview](docs/branding/github-social-preview.png)
+
 # Portfolio
 
 **Live site: [rupeshwar.com](https://rupeshwar.com)**
