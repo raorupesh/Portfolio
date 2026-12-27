@@ -68,3 +68,9 @@ Vite copies [the showcase](public/dropline/) to `dist/dropline/`. The Projects c
 ## Tollgate showcase
 
 The Projects card opens [Tollgate](https://rupeshwar.com/tollgate/). Vite copies the interactive case study, demo and benchmark charts from `public/tollgate/` into the published site. The local assets come from [Tollgate](https://github.com/raorupesh/tollgate/tree/main/portfolio).
+
+## Project guide
+
+[Business requirements](ENGINEERING.md#business-requirements) · [Architecture](ENGINEERING.md#architecture) · [SDLC](ENGINEERING.md#software-development-lifecycle) · [Future enhancements](ENGINEERING.md#future-enhancements)
+
+The [MIT license](LICENSE) covers original contributions by Rupeshwar Rao. Other contributors retain their rights. Third-party code, course materials, datasets, media and dependencies remain subject to their respective terms.
