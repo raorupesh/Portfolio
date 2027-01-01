@@ -6,9 +6,9 @@
   start: Jun 2025
   end: Jun 2026
   highlights:
-    - Built **real-time dashboards** that replaced weekly manual reporting.
-    - Brought university sites up to **WCAG 2.1 AA** accessibility.
-    - "**Automated reporting** in Python and JavaScript with Facilities, IT and admin teams."
+    - Cut inventory tracking from **5 hours to 20 minutes** for 25 staff by replacing a spreadsheet with a mobile-friendly Power Apps and SharePoint app.
+    - Kept the team site up through a **10-hour SharePoint outage** by serving a backup copy.
+    - Gave the manager automatic low-stock alerts and a **full history of every item** by automating emails and logging each status change.
 
 - id: zs
   order: 2
@@ -18,6 +18,7 @@
   start: Dec 2021
   end: Aug 2024
   highlights:
-    - Built **microservices** for high-volume enterprise transactions and **cut API latency**.
-    - Set up **Azure DevOps pipelines** that made every release faster.
-    - Shipped a **financial tracking tool** used in every region with **zero production issues**.
+    - Cut lookup API response time from **80s to 10s** for 18K employees (10,000+ daily requests) by returning open projects first and adding region filters.
+    - Reduced new-client setup from **3 months to 1 day** for 10 clients by leading v1 of a shared onboarding platform in Angular, .NET and Azure SQL.
+    - Sped up a SAP-to-Azure SQL load from **50 to 5 minutes** for 15 teams by using Azure Functions, and added instant alerts for failed runs.
+    - Fixed **all 50 security findings** across 6 internal apps in one week by removing exposed secrets and closing API login gaps.
